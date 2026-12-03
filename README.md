@@ -59,11 +59,18 @@ no npm step.
 
 ## Development
 
-Inside the app this package is developed in, it is wired via a `path` composer
-repository (`packages/content-pages`, namespace `LunarContentPages\`):
+Develop against a host Lunar app by checking this repository out next to it and
+wiring it with a `path` composer repository, so edits show up immediately:
+
+```json
+"repositories": [
+    { "type": "path", "url": "../lunar-content-pages", "options": { "symlink": true } }
+]
+```
 
 ```bash
-cd packages/content-pages
+composer require fabianmarz/lunar-content-pages:dev-main
+cd ../lunar-content-pages
 npm install        # once, deps externalize against panel globals
 npm run build      # produces build/ (committed, linked via lunar:panel:link)
 npm run dev        # vite build --watch while editing JS
@@ -110,7 +117,7 @@ table extension registered for that id.
   the host app (`url(string $path, ?string $locale): string`). Without a binding
   the action stays hidden. It is also hidden for drafts, which would 404.
 - **Compiled bundle**: `build/` is committed. After changing any Vue file run
-  `npm run build` in `packages/content-pages` and commit the result.
+  `npm run build` in this repository and commit the result.
   `PagesBulkActionsToolbar.vue` is a copy of Lunar's toolbar, which the panel does
   not export yet.
 
@@ -357,8 +364,7 @@ shows each slug's storefront link.
   `ui.ts` barrel → `window.LunarPanelUI`). `RichTextEditor` is *not* exported —
   `RichTextField` wraps TipTap directly.
 - **Externalized deps.** Vue, Inertia, vue-i18n and `@lunarphp/panel` resolve
-  to panel globals — never bundle them. `@tiptap/*` resolves from the app root's
-  `node_modules`.
+  to panel globals — never bundle them. `@tiptap/*` is a dev dependency of this package and is bundled into it.
 - **Reactivity is direct mutation.** Field adapters emit `update:modelValue`;
   `BlockFields` writes `data[field.key]` on the form's reactive object. No
   per-block emit wiring — keep it that way.
