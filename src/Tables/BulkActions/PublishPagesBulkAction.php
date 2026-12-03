@@ -15,7 +15,7 @@ class PublishPagesBulkAction extends TableBulkAction
 
     public function label(): string
     {
-        return __('cms::cms.bulk_publish');
+        return __('content-pages::pages.bulk_publish');
     }
 
     public function position(): Position
@@ -40,6 +40,6 @@ class PublishPagesBulkAction extends TableBulkAction
 
     public function url(): ?string
     {
-        return route('panel.cms.pages.bulk.publish');
+        return route('panel.content.pages.bulk.publish');
     }
 }

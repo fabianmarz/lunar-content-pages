@@ -120,7 +120,7 @@ const heroErrors = computed<Record<string, string>>(() => {
     );
 });
 
-provide('cmsMedia', {
+provide('contentMedia', {
     media: props.media,
     uploadUrl: props.urls.media,
     pickerUrl: props.urls.mediaPicker,
@@ -247,7 +247,7 @@ const destroy = (): void => {
     <div class="contents">
         <Breadcrumbs :items="breadcrumbs">
             <template #actions>
-                <Button type="submit" form="cms-page-form" :disabled="form.processing">
+                <Button type="submit" form="content-pages-page-form" :disabled="form.processing">
                     {{ isEdit ? 'Save changes' : 'Create page' }}
                 </Button>
             </template>
@@ -281,7 +281,7 @@ const destroy = (): void => {
         <div class="px-4 sm:px-5 lg:px-7 max-w-[1400px] w-full mx-auto pt-5 pb-7">
             <PageZone region="main" position="before" :page="page" />
 
-            <form id="cms-page-form" @submit.prevent="submit">
+            <form id="content-pages-page-form" @submit.prevent="submit">
                 <div class="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_320px]">
                     <div class="min-w-0">
                         <Section title="Details">
@@ -347,7 +347,7 @@ const destroy = (): void => {
                             </div>
                             <p v-if="fieldError('slug')" class="mt-1 text-[11px] text-danger">{{ fieldError('slug') }}</p>
                             <div v-if="missingLanguages.length" class="mt-2 flex items-center gap-2 text-[11.5px] text-ink-500" data-testid="missing-languages">
-                                <span v-for="code in missingLanguages" :key="code" class="cms-missing-chip font-mono uppercase">{{ code }}</span>
+                                <span v-for="code in missingLanguages" :key="code" class="content-pages-missing-chip font-mono uppercase">{{ code }}</span>
                                 <span>Missing translation: {{ missingLanguages.map((code) => code.toUpperCase()).join(', ') }}. The storefront shows the default language instead.</span>
                             </div>
                             <p v-if="page?.child_count" class="mt-2 text-[11.5px] text-ink-500">

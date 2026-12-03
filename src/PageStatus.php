@@ -11,8 +11,8 @@ enum PageStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Draft => __('cms::cms.status_draft'),
-            self::Published => __('cms::cms.status_published'),
+            self::Draft => __('content-pages::pages.status_draft'),
+            self::Published => __('content-pages::pages.status_published'),
         };
     }
 

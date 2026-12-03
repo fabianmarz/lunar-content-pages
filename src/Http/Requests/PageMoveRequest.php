@@ -3,9 +3,9 @@
 namespace LunarContentPages\Http\Requests;
 
 use Illuminate\Contracts\Validation\Validator;
-use LunarContentPages\ContentPagesSection;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use LunarContentPages\ContentPagesSection;
 use LunarContentPages\Models\Page;
 use LunarContentPages\Support\PagePlacement;
 
@@ -34,9 +34,9 @@ class PageMoveRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'parent_id.exists' => __('cms::cms.move_invalid'),
-            'before_id.exists' => __('cms::cms.move_invalid_reference'),
-            'after_id.exists' => __('cms::cms.move_invalid_reference'),
+            'parent_id.exists' => __('content-pages::pages.move_invalid'),
+            'before_id.exists' => __('content-pages::pages.move_invalid_reference'),
+            'after_id.exists' => __('content-pages::pages.move_invalid_reference'),
         ];
     }
 
@@ -76,7 +76,7 @@ class PageMoveRequest extends FormRequest
                     $referenceParentId = Page::query()->whereKey($referenceId)->value('parent_id');
 
                     if ($referenceId === $page->getKey() || $referenceParentId !== $parentId) {
-                        $validator->errors()->add($key, __('cms::cms.move_invalid_reference'));
+                        $validator->errors()->add($key, __('content-pages::pages.move_invalid_reference'));
 
                         return;
                     }

@@ -6,7 +6,7 @@ defineProps<{ title?: string }>();
 </script>
 
 <template>
-    <section class="cms-section py-6 border-b border-line">
+    <section class="content-pages-section py-6 border-b border-line">
         <div class="flex items-start gap-4 mb-4">
             <div class="flex-1 min-w-0">
                 <h2 class="m-0 mb-1 text-sm font-semibold tracking-[-0.01em] text-ink-900">{{ title }}</h2>

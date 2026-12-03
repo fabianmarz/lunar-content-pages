@@ -17,7 +17,7 @@ class UnpublishPageAction extends TableAction
 
     public function label(): string
     {
-        return __('cms::cms.action_unpublish');
+        return __('content-pages::pages.action_unpublish');
     }
 
     public function position(): Position
@@ -45,6 +45,6 @@ class UnpublishPageAction extends TableAction
      */
     public function url(mixed $record = null): ?string
     {
-        return $record->status === PageStatus::Draft ? null : route('panel.cms.pages.unpublish', $record);
+        return $record->status === PageStatus::Draft ? null : route('panel.content.pages.unpublish', $record);
     }
 }

@@ -45,7 +45,7 @@ class PageController
         $treeActive = $view === 'tree'
             && ! $request->filled('q')
             && ! in_array($request->string('sort')->value(), self::SORTABLE, true);
-        $resolver = Panel::resolveExtensions('cms.pages.index');
+        $resolver = Panel::resolveExtensions('content.pages.index');
         $default = Languages::defaultCode();
         $codes = Languages::codes();
 
@@ -89,22 +89,22 @@ class PageController
         $firstPartyColumns = [
             [
                 'key' => 'title',
-                'label' => __('cms::cms.column_title'),
+                'label' => __('content-pages::pages.column_title'),
                 'width' => 'minmax(0,1.6fr)',
             ],
             [
                 'key' => 'slug',
-                'label' => __('cms::cms.column_slug'),
+                'label' => __('content-pages::pages.column_slug'),
                 'width' => 'minmax(0,1.2fr)',
             ],
             [
                 'key' => 'status',
-                'label' => __('cms::cms.column_status'),
+                'label' => __('content-pages::pages.column_status'),
                 'width' => '110px',
             ],
             [
                 'key' => 'published_at',
-                'label' => __('cms::cms.column_published'),
+                'label' => __('content-pages::pages.column_published'),
                 'width' => '170px',
                 'type' => ColumnType::date('medium')->toArray(),
             ],
@@ -118,7 +118,7 @@ class PageController
         $published = (int) ($counts[PageStatus::Published->value] ?? 0);
         $draft = (int) ($counts[PageStatus::Draft->value] ?? 0);
 
-        return Inertia::render('cms::Pages/Index', [
+        return Inertia::render('content-pages::Pages/Index', [
             'pages' => $pages,
             'tableActions' => $resolver->getActions(),
             'tableBulkActions' => $resolver->getBulkActions(),
@@ -134,8 +134,8 @@ class PageController
             'maxDepth' => Page::MAX_DEPTH,
             'filters' => $request->only(['q', 'status', 'sort', 'direction']),
             'urls' => [
-                'index' => route('panel.cms.pages.index'),
-                'create' => route('panel.cms.pages.create'),
+                'index' => route('panel.content.pages.index'),
+                'create' => route('panel.content.pages.create'),
             ],
         ]);
     }
@@ -158,7 +158,7 @@ class PageController
             'status_label' => $page->status->label(),
             'status_tone' => $page->status->tone(),
             'published_at' => $page->published_at?->toIso8601String(),
-            'edit_url' => route('panel.cms.pages.edit', $page),
+            'edit_url' => route('panel.content.pages.edit', $page),
             '_actions' => $resolver->resolveRowActionUrls($page),
         ];
     }
@@ -233,7 +233,7 @@ class PageController
                     'has_children' => false,
                     'subtree_height' => $height($page->id),
                     'filter_match' => $status === null || $page->status->value === $status,
-                    'move_url' => route('panel.cms.pages.move', $page),
+                    'move_url' => route('panel.content.pages.move', $page),
                 ];
 
                 $before = count($rows);
@@ -251,7 +251,7 @@ class PageController
     {
         $parentId = $request->integer('parent');
 
-        return Inertia::render('cms::Pages/Form', [
+        return Inertia::render('content-pages::Pages/Form', [
             'page' => null,
             'parentOptions' => $this->parentOptions(),
             'initialParentId' => $parentId > 0 && Page::query()->whereKey($parentId)->exists() ? $parentId : null,
@@ -260,8 +260,8 @@ class PageController
             'heroSchema' => Hero::schema(),
             'languages' => Languages::all(),
             'urls' => [
-                'store' => route('panel.cms.pages.store'),
-                'index' => route('panel.cms.pages.index'),
+                'store' => route('panel.content.pages.store'),
+                'index' => route('panel.content.pages.index'),
             ],
         ]);
     }
@@ -273,8 +273,8 @@ class PageController
         $this->stampPublishDate($page);
 
         return redirect()
-            ->route('panel.cms.pages.edit', $page)
-            ->with('success', __('cms::cms.flash_created'));
+            ->route('panel.content.pages.edit', $page)
+            ->with('success', __('content-pages::pages.flash_created'));
     }
 
     public function edit(Page $page): Response
@@ -283,7 +283,7 @@ class PageController
         PageSlugSync::ensure($page);
         $page->refresh();
 
-        return Inertia::render('cms::Pages/Form', [
+        return Inertia::render('content-pages::Pages/Form', [
             'page' => [
                 'id' => $page->id,
                 'title' => $page->title ?? (object) [],
@@ -305,11 +305,11 @@ class PageController
             // image blocks reference — the editor only needs ids and display URLs.
             'media' => $this->blockMedia($page),
             'urls' => [
-                'update' => route('panel.cms.pages.update', $page),
-                'destroy' => route('panel.cms.pages.destroy', $page),
-                'urlsStore' => route('panel.cms.pages.urls.store', $page),
-                'index' => route('panel.cms.pages.index'),
-                'media' => route('panel.cms.pages.media.store', $page),
+                'update' => route('panel.content.pages.update', $page),
+                'destroy' => route('panel.content.pages.destroy', $page),
+                'urlsStore' => route('panel.content.pages.urls.store', $page),
+                'index' => route('panel.content.pages.index'),
+                'media' => route('panel.content.pages.media.store', $page),
                 'mediaPicker' => Route::has('panel.media.picker') ? route('panel.media.picker') : null,
                 'mediaLibraryUpload' => Route::has('panel.media.store') ? route('panel.media.store') : null,
             ],
@@ -335,8 +335,8 @@ class PageController
                 'language_id' => $url->language_id,
                 'language_code' => $url->language->code,
                 'preview_url' => $page->url($url->language->code),
-                'update_url' => route('panel.cms.pages.urls.update', [$page, $url]),
-                'destroy_url' => route('panel.cms.pages.urls.destroy', [$page, $url]),
+                'update_url' => route('panel.content.pages.urls.update', [$page, $url]),
+                'destroy_url' => route('panel.content.pages.urls.destroy', [$page, $url]),
             ]);
     }
 
@@ -411,7 +411,7 @@ class PageController
 
         $this->stampPublishDate($page->refresh());
 
-        return back()->with('success', __('cms::cms.flash_updated'));
+        return back()->with('success', __('content-pages::pages.flash_updated'));
     }
 
     public function move(PageMoveRequest $request, Page $page): RedirectResponse
@@ -421,12 +421,12 @@ class PageController
         try {
             $page->moveTo($request->parentId(), $request->beforePage(), $request->afterPage());
         } catch (LogicException) {
-            return back()->with('error', __('cms::cms.move_invalid'));
+            return back()->with('error', __('content-pages::pages.move_invalid'));
         }
 
         $urlsChanged = $page->parent_id !== $previousParentId && $page->subtreeHasPublished();
 
-        return back()->with('success', __($urlsChanged ? 'cms::cms.flash_moved_urls_changed' : 'cms::cms.flash_moved'));
+        return back()->with('success', __($urlsChanged ? 'content-pages::pages.flash_moved_urls_changed' : 'content-pages::pages.flash_moved'));
     }
 
     public function destroy(Page $page): RedirectResponse
@@ -440,7 +440,7 @@ class PageController
         $referencing = $page->pagesReferencingOwnMedia();
 
         if ($referencing->isNotEmpty()) {
-            return back()->with('error', __('cms::cms.flash_delete_blocked', [
+            return back()->with('error', __('content-pages::pages.flash_delete_blocked', [
                 'titles' => $referencing->map(fn (Page $other) => $other->translate('title', Languages::defaultCode()))->implode(', '),
             ]));
         }
@@ -452,8 +452,8 @@ class PageController
         }
 
         return redirect()
-            ->route('panel.cms.pages.index')
-            ->with('success', __('cms::cms.flash_deleted'));
+            ->route('panel.content.pages.index')
+            ->with('success', __('content-pages::pages.flash_deleted'));
     }
 
     /**
@@ -473,14 +473,14 @@ class PageController
     {
         $page->publish();
 
-        return back()->with('success', __('cms::cms.flash_published'));
+        return back()->with('success', __('content-pages::pages.flash_published'));
     }
 
     public function unpublish(Page $page): RedirectResponse
     {
         $page->unpublish();
 
-        return back()->with('success', __('cms::cms.flash_unpublished'));
+        return back()->with('success', __('content-pages::pages.flash_unpublished'));
     }
 
     /**

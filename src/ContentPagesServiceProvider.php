@@ -22,7 +22,7 @@ class ContentPagesServiceProvider extends ServiceProvider
     {
         // The namespace registered here is what ContentPagesSection::langNamespaces()
         // opts in to serving through the panel's translations endpoint.
-        $this->loadTranslationsFrom(dirname(__DIR__).'/resources/lang', 'cms');
+        $this->loadTranslationsFrom(dirname(__DIR__).'/resources/lang', 'content-pages');
         $this->loadMigrationsFrom(dirname(__DIR__).'/database/migrations');
 
         // Adding, re-coding or deleting a language changes every page's `paths`.
@@ -48,12 +48,12 @@ class ContentPagesServiceProvider extends ServiceProvider
         // once at app booted and silently ignores anything later.
         Panel::section(new ContentPagesSection);
 
-        $this->app->make(PanelManager::class)->vite('cms', [
+        $this->app->make(PanelManager::class)->vite('content-pages', [
             'input' => 'resources/js/addon.ts',
             'hotFile' => null,
-            'buildDirectory' => 'vendor/lunar-panel/cms',
+            'buildDirectory' => 'vendor/lunar-panel/content-pages',
             // Lets `php artisan lunar:panel:link` symlink this package's
-            // compiled build/ into public/vendor/lunar-panel/cms.
+            // compiled build/ into public/vendor/lunar-panel/content-pages.
             '__buildSourcePath' => dirname(__DIR__).'/build',
         ]);
     }

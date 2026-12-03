@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Turns a public page path into an absolute storefront URL. The host application
- * binds the implementation; the CMS add-on never owns URL logic.
+ * binds the implementation; the content pages add-on never owns URL logic.
  */
 interface StorefrontUrlResolver
 {

@@ -47,13 +47,13 @@ let originalNext: Element | null = null;
 let deniedList: HTMLElement | undefined;
 
 const clearDenied = (): void => {
-    deniedList?.classList.remove('cms-tree-denied');
+    deniedList?.classList.remove('content-pages-tree-denied');
     deniedList = undefined;
 };
 
 onMounted(() => {
     sortable = new Sortable(listEl.value!, {
-        group: 'cms-menu-tree',
+        group: 'content-pages-menu-tree',
         handle: '.menu-drag-handle',
         animation: 150,
         ghostClass: 'opacity-40',
@@ -81,7 +81,7 @@ onMounted(() => {
             }
 
             if (!allowed) {
-                target.classList.add('cms-tree-denied');
+                target.classList.add('content-pages-tree-denied');
                 deniedList = target;
             }
 
@@ -128,7 +128,7 @@ const effectiveLabel = (node: MenuNode): string => node.label[props.defaultCode]
 const summary = (node: MenuNode): string =>
     node.type === 'link' ? (node.url[props.defaultCode] ?? Object.values(node.url)[0] ?? '') : (node.target?.hint ?? '');
 
-const displayName = (node: MenuNode): string => effectiveLabel(node) || t('cms::cms.menu_no_label');
+const displayName = (node: MenuNode): string => effectiveLabel(node) || t('content-pages::pages.menu_no_label');
 
 const urlUnsafe = (node: MenuNode): boolean =>
     Object.values(node.url).some((value) => value !== '' && !looksSafeUrl(value));
@@ -143,23 +143,23 @@ const rowErrors = (node: MenuNode): string[] => props.errors[node.key] ?? [];
         class="menu-tree-list"
         :data-parent-key="parentKey ?? ''"
         :data-depth="depth"
-        :class="parentKey === null ? '' : 'cms-tree-nested'"
+        :class="parentKey === null ? '' : 'content-pages-tree-nested'"
     >
         <div
             v-for="node in nodes"
             :key="node.key"
             role="listitem"
-            class="cms-menu-item"
+            class="content-pages-menu-item"
             :data-key="node.key"
             :data-subtree-height="subtreeHeight(node)"
         >
             <div
-                class="cms-menu-row flex items-center gap-2 px-3 py-2 border-b border-line bg-surface min-w-0"
-                :class="rowErrors(node).length ? 'cms-menu-row-error' : ''"
+                class="content-pages-menu-row flex items-center gap-2 px-3 py-2 border-b border-line bg-surface min-w-0"
+                :class="rowErrors(node).length ? 'content-pages-menu-row-error' : ''"
             >
                 <span
                     class="menu-drag-handle cursor-grab active:cursor-grabbing text-ink-400 hover:text-ink-700"
-                    :title="t('cms::cms.menu_drag_item', { label: displayName(node) })"
+                    :title="t('content-pages::pages.menu_drag_item', { label: displayName(node) })"
                 >
                     <Icon name="grip" cls="sm" aria-hidden="true" />
                 </span>
@@ -169,14 +169,14 @@ const rowErrors = (node: MenuNode): string[] => props.errors[node.key] ?? [];
                     class="inline-flex items-center justify-center w-4 h-4 text-ink-500 hover:text-ink-900 transition-transform"
                     :class="collapsed.has(node.key) ? '' : 'rotate-90'"
                     :aria-expanded="!collapsed.has(node.key)"
-                    :aria-label="`${collapsed.has(node.key) ? t('cms::cms.expand') : t('cms::cms.collapse')}: ${displayName(node)}`"
+                    :aria-label="`${collapsed.has(node.key) ? t('content-pages::pages.expand') : t('content-pages::pages.collapse')}: ${displayName(node)}`"
                     @click="emit('toggle-collapse', node.key)"
                 ><Icon name="chevRight" cls="sm" /></button>
                 <span v-else class="w-4 h-4" />
 
-                <span class="cms-menu-chip" :title="t(`cms::cms.type_${node.type}`)">
+                <span class="content-pages-menu-chip" :title="t(`content-pages::pages.type_${node.type}`)">
                     <Icon :name="typeIcons[node.type]" cls="sm" aria-hidden="true" />
-                    <span class="hidden sm:inline">{{ t(`cms::cms.type_${node.type}`) }}</span>
+                    <span class="hidden sm:inline">{{ t(`content-pages::pages.type_${node.type}`) }}</span>
                 </span>
 
                 <span class="min-w-0 flex-1">
@@ -186,37 +186,37 @@ const rowErrors = (node: MenuNode): string[] => props.errors[node.key] ?? [];
 
                 <span
                     v-if="checkCode && isMissingLanguage(node, checkCode)"
-                    class="cms-missing-chip"
+                    class="content-pages-missing-chip"
                     data-testid="menu-missing-language"
-                    :title="t('cms::cms.menu_missing_tooltip', { language: checkCode.toUpperCase() })"
-                >{{ t('cms::cms.menu_missing_chip', { language: checkCode.toUpperCase() }) }}</span>
-                <StatusBadge v-if="node.target?.state === 'missing'" tone="warn" dot>{{ t('cms::cms.menu_target_missing_badge') }}</StatusBadge>
-                <StatusBadge v-else-if="node.target?.state === 'unpublished'" tone="warn" dot>{{ t('cms::cms.menu_target_unpublished_badge') }}</StatusBadge>
-                <span v-if="node.new_tab" class="text-ink-500" :title="t('cms::cms.menu_open_new_tab')">
+                    :title="t('content-pages::pages.menu_missing_tooltip', { language: checkCode.toUpperCase() })"
+                >{{ t('content-pages::pages.menu_missing_chip', { language: checkCode.toUpperCase() }) }}</span>
+                <StatusBadge v-if="node.target?.state === 'missing'" tone="warn" dot>{{ t('content-pages::pages.menu_target_missing_badge') }}</StatusBadge>
+                <StatusBadge v-else-if="node.target?.state === 'unpublished'" tone="warn" dot>{{ t('content-pages::pages.menu_target_unpublished_badge') }}</StatusBadge>
+                <span v-if="node.new_tab" class="text-ink-500" :title="t('content-pages::pages.menu_open_new_tab')">
                     <Icon name="externalLink" cls="sm" aria-hidden="true" />
-                    <span class="sr-only">{{ t('cms::cms.menu_open_new_tab') }}</span>
+                    <span class="sr-only">{{ t('content-pages::pages.menu_open_new_tab') }}</span>
                 </span>
                 <button
                     type="button"
                     class="inline-flex items-center justify-center w-6 h-6 rounded text-ink-500 hover:text-ink-900 hover:bg-surface-2"
                     :aria-expanded="expanded.has(node.key)"
-                    :aria-label="t('cms::cms.menu_edit_item', { label: displayName(node) })"
-                    :title="t('cms::cms.menu_edit_item', { label: displayName(node) })"
+                    :aria-label="t('content-pages::pages.menu_edit_item', { label: displayName(node) })"
+                    :title="t('content-pages::pages.menu_edit_item', { label: displayName(node) })"
                     @click="emit('toggle-edit', node.key)"
                 ><Icon name="edit" cls="sm" /></button>
                 <button
                     type="button"
                     class="inline-flex items-center justify-center w-6 h-6 rounded text-ink-500 hover:text-danger hover:bg-surface-2"
-                    :aria-label="t('cms::cms.menu_remove_item', { label: displayName(node) })"
-                    :title="t('cms::cms.menu_remove_item', { label: displayName(node) })"
+                    :aria-label="t('content-pages::pages.menu_remove_item', { label: displayName(node) })"
+                    :title="t('content-pages::pages.menu_remove_item', { label: displayName(node) })"
                     @click="emit('remove', node.key)"
                 ><Icon name="trash" cls="sm" /></button>
             </div>
 
-            <div v-if="expanded.has(node.key)" class="cms-menu-editor px-3 py-3 border-b border-line bg-surface-2">
+            <div v-if="expanded.has(node.key)" class="content-pages-menu-editor px-3 py-3 border-b border-line bg-surface-2">
                 <div class="space-y-4">
                     <div>
-                        <FieldLabel :hint="node.type === 'link' ? undefined : t('cms::cms.menu_inherits_title')">{{ t('cms::cms.menu_link_label') }}</FieldLabel>
+                        <FieldLabel :hint="node.type === 'link' ? undefined : t('content-pages::pages.menu_inherits_title')">{{ t('content-pages::pages.menu_link_label') }}</FieldLabel>
                         <TranslatedField
                             :model-value="node.label"
                             :languages="languages"
@@ -226,7 +226,7 @@ const rowErrors = (node: MenuNode): string[] => props.errors[node.key] ?? [];
                         />
                     </div>
                     <div v-if="node.type === 'link'">
-                        <FieldLabel>{{ t('cms::cms.menu_link_url') }}</FieldLabel>
+                        <FieldLabel>{{ t('content-pages::pages.menu_link_url') }}</FieldLabel>
                         <TranslatedField
                             :model-value="node.url"
                             :languages="languages"
@@ -234,11 +234,11 @@ const rowErrors = (node: MenuNode): string[] => props.errors[node.key] ?? [];
                             :invalid="urlUnsafe(node)"
                             @update:model-value="emit('update-node', { key: node.key, patch: { url: $event } })"
                         />
-                        <p v-if="urlUnsafe(node)" class="mt-1 text-[11px] text-danger">{{ t('cms::cms.menu_link_url_unsafe') }}</p>
+                        <p v-if="urlUnsafe(node)" class="mt-1 text-[11px] text-danger">{{ t('content-pages::pages.menu_link_url_unsafe') }}</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <Toggle :on="node.new_tab" :aria-label="t('cms::cms.menu_open_new_tab')" @toggle="emit('update-node', { key: node.key, patch: { new_tab: !node.new_tab } })" />
-                        <span class="text-[12.5px] text-ink-700">{{ t('cms::cms.menu_open_new_tab') }}</span>
+                        <Toggle :on="node.new_tab" :aria-label="t('content-pages::pages.menu_open_new_tab')" @toggle="emit('update-node', { key: node.key, patch: { new_tab: !node.new_tab } })" />
+                        <span class="text-[12.5px] text-ink-700">{{ t('content-pages::pages.menu_open_new_tab') }}</span>
                     </div>
                 </div>
             </div>

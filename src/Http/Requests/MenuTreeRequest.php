@@ -3,11 +3,11 @@
 namespace LunarContentPages\Http\Requests;
 
 use Closure;
-use LunarContentPages\ContentPagesSection;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use LunarContentPages\ContentPagesSection;
 use LunarContentPages\Models\Menu;
 use LunarContentPages\Models\NavigationItem;
 use LunarContentPages\Support\Languages;
@@ -81,7 +81,7 @@ class MenuTreeRequest extends FormRequest
                 'string',
                 'max:2048',
                 fn (string $attribute, mixed $value, Closure $fail) => is_string($value) && ! MenuUrl::isSafe($value)
-                    ? $fail(__('cms::cms.menu_link_url_unsafe'))
+                    ? $fail(__('content-pages::pages.menu_link_url_unsafe'))
                     : null,
             ],
             'items.*.new_tab' => ['boolean'],
@@ -95,7 +95,7 @@ class MenuTreeRequest extends FormRequest
     {
         return [
             ...MenuStoreRequest::handleMessages(),
-            'items.max' => __('cms::cms.menu_too_many_items', ['max' => Menu::MAX_ITEMS]),
+            'items.max' => __('content-pages::pages.menu_too_many_items', ['max' => Menu::MAX_ITEMS]),
         ];
     }
 
@@ -125,22 +125,22 @@ class MenuTreeRequest extends FormRequest
 
                     if ($item['type'] === 'link') {
                         if (trim((string) ($item['label'][$default] ?? '')) === '') {
-                            $validator->errors()->add("items.{$index}.label", __('cms::cms.menu_link_label_required'));
+                            $validator->errors()->add("items.{$index}.label", __('content-pages::pages.menu_link_label_required'));
                         }
 
                         if (trim((string) ($item['url'][$default] ?? '')) === '') {
-                            $validator->errors()->add("items.{$index}.url", __('cms::cms.menu_link_url_required'));
+                            $validator->errors()->add("items.{$index}.url", __('content-pages::pages.menu_link_url_required'));
                         }
 
                         continue;
                     }
 
                     if (! empty($item['url'])) {
-                        $validator->errors()->add("items.{$index}.url", __('cms::cms.menu_item_url_not_allowed'));
+                        $validator->errors()->add("items.{$index}.url", __('content-pages::pages.menu_item_url_not_allowed'));
                     }
 
                     if (empty($item['linkable_id'])) {
-                        $validator->errors()->add("items.{$index}.linkable_id", __('cms::cms.menu_target_missing'));
+                        $validator->errors()->add("items.{$index}.linkable_id", __('content-pages::pages.menu_target_missing'));
                     }
                 }
 
@@ -166,7 +166,7 @@ class MenuTreeRequest extends FormRequest
         }
 
         if (! isset($indexByKey[$parentKey])) {
-            $validator->errors()->add("items.{$index}.parent_key", __('cms::cms.menu_item_parent_unknown'));
+            $validator->errors()->add("items.{$index}.parent_key", __('content-pages::pages.menu_item_parent_unknown'));
 
             return;
         }
@@ -176,13 +176,13 @@ class MenuTreeRequest extends FormRequest
 
         while ($parentKey !== null) {
             if (isset($seen[$parentKey])) {
-                $validator->errors()->add("items.{$index}.parent_key", __('cms::cms.menu_item_cycle'));
+                $validator->errors()->add("items.{$index}.parent_key", __('content-pages::pages.menu_item_cycle'));
 
                 return;
             }
 
             if (! isset($indexByKey[$parentKey])) {
-                $validator->errors()->add("items.{$index}.parent_key", __('cms::cms.menu_item_parent_unknown'));
+                $validator->errors()->add("items.{$index}.parent_key", __('content-pages::pages.menu_item_parent_unknown'));
 
                 return;
             }
@@ -193,7 +193,7 @@ class MenuTreeRequest extends FormRequest
         }
 
         if ($depth > Menu::MAX_DEPTH) {
-            $validator->errors()->add("items.{$index}.parent_key", __('cms::cms.menu_item_depth', ['max' => Menu::MAX_DEPTH]));
+            $validator->errors()->add("items.{$index}.parent_key", __('content-pages::pages.menu_item_depth', ['max' => Menu::MAX_DEPTH]));
         }
     }
 
@@ -221,7 +221,7 @@ class MenuTreeRequest extends FormRequest
 
             foreach ($ids as $index => $id) {
                 if (! in_array($id, $existing, true)) {
-                    $validator->errors()->add("items.{$index}.linkable_id", __('cms::cms.menu_target_missing'));
+                    $validator->errors()->add("items.{$index}.linkable_id", __('content-pages::pages.menu_target_missing'));
                 }
             }
         }

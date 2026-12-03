@@ -160,7 +160,7 @@ const submitAdd = (): void => {
 
 <template>
     <Section :title="t('urls.title')">
-        <template #desc>{{ t('cms::cms.slug_card_description', { count: urls.length }) }}</template>
+        <template #desc>{{ t('content-pages::pages.slug_card_description', { count: urls.length }) }}</template>
         <template #actions>
             <Button type="button" icon="plus" size="sm" @click="addOpen = true">{{ t('urls.add_url') }}</Button>
         </template>
@@ -175,7 +175,7 @@ const submitAdd = (): void => {
                     <tr>
                         <th class="w-[96px] pl-4 text-left py-2.5 px-3 text-[11px] font-medium text-ink-500 tracking-wider bg-surface-2 border-b border-line">{{ t('urls.column_language') }}</th>
                         <th class="text-left py-2.5 px-3 text-[11px] font-medium text-ink-500 tracking-wider bg-surface-2 border-b border-line">{{ t('urls.column_slug') }}</th>
-                        <th class="w-[104px] text-left py-2.5 px-3 text-[11px] font-medium text-ink-500 tracking-wider bg-surface-2 border-b border-line">{{ t('cms::cms.slug_column_fallback') }}</th>
+                        <th class="w-[104px] text-left py-2.5 px-3 text-[11px] font-medium text-ink-500 tracking-wider bg-surface-2 border-b border-line">{{ t('content-pages::pages.slug_column_fallback') }}</th>
                         <th class="w-10 py-2.5 px-3 bg-surface-2 border-b border-line" />
                     </tr>
                 </thead>
@@ -221,7 +221,7 @@ const submitAdd = (): void => {
                             >
                                 <StatusBadge :tone="url.default ? 'sage' : 'neutral'" size="sm">
                                     <Icon v-if="url.default" name="check" cls="sm" />
-                                    {{ url.default ? t('cms::cms.slug_fallback_badge') : t('cms::cms.slug_set_fallback') }}
+                                    {{ url.default ? t('content-pages::pages.slug_fallback_badge') : t('content-pages::pages.slug_set_fallback') }}
                                 </StatusBadge>
                             </button>
                         </td>
@@ -245,7 +245,7 @@ const submitAdd = (): void => {
         <Dialog
             :open="addOpen"
             :title="t('urls.add_url')"
-            :description="t('cms::cms.slug_add_description')"
+            :description="t('content-pages::pages.slug_add_description')"
             @update:open="addOpen = $event"
         >
             <div class="flex flex-col gap-3">
@@ -273,10 +273,10 @@ const submitAdd = (): void => {
                     <div v-if="addErrors.slug" class="mt-1 text-[11px] text-danger">{{ addErrors.slug }}</div>
                 </div>
                 <label class="flex items-center gap-2 cursor-pointer">
-                    <Checkbox :model-value="addDefault" :aria-label="t('cms::cms.slug_make_fallback')" @update:model-value="addDefault = $event" />
-                    <span class="text-[12.5px] text-ink-900">{{ t('cms::cms.slug_make_fallback') }}</span>
+                    <Checkbox :model-value="addDefault" :aria-label="t('content-pages::pages.slug_make_fallback')" @update:model-value="addDefault = $event" />
+                    <span class="text-[12.5px] text-ink-900">{{ t('content-pages::pages.slug_make_fallback') }}</span>
                 </label>
-                <div class="text-[11.5px] text-ink-500">{{ t('cms::cms.slug_alias_hint') }}</div>
+                <div class="text-[11.5px] text-ink-500">{{ t('content-pages::pages.slug_alias_hint') }}</div>
             </div>
 
             <template #footer>
@@ -290,7 +290,7 @@ const submitAdd = (): void => {
         <ConfirmDialog
             v-model:open="confirmDeleteOpen"
             :title="t('urls.confirm_remove_title')"
-            :description="t('cms::cms.slug_confirm_remove_body')"
+            :description="t('content-pages::pages.slug_confirm_remove_body')"
             tone="danger"
             :confirm-label="t('common.delete')"
             @confirm="confirmDelete"

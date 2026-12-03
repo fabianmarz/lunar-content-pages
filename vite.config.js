@@ -14,7 +14,7 @@ export default defineConfig({
         // Kept for its manifest relocation (.vite/manifest.json -> manifest.json);
         // its rollupOptions block is ignored by rolldown-vite 8, so the
         // externals/IIFE settings below are declared as rolldownOptions.
-        lunarPanelPlugin({ name: 'LunarPanelCms' }),
+        lunarPanelPlugin({ name: 'LunarPanelContentPages' }),
     ],
     publicDir: false,
     build: {
@@ -26,7 +26,7 @@ export default defineConfig({
             external: ['vue', '@inertiajs/vue3', 'vue-i18n', '@lunarphp/panel'],
             output: {
                 format: 'iife',
-                name: 'LunarPanelCms',
+                name: 'LunarPanelContentPages',
                 globals: {
                     'vue': 'Vue',
                     '@inertiajs/vue3': 'InertiaVue3',

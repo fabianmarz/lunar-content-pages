@@ -3,12 +3,12 @@
 namespace LunarContentPages\Http\Requests;
 
 use Closure;
-use LunarContentPages\ContentPagesSection;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Lunar\Core\Models\Language;
 use Lunar\Core\Models\Url;
+use LunarContentPages\ContentPagesSection;
 use LunarContentPages\Models\Page;
 use LunarContentPages\Support\PagePlacement;
 
@@ -84,7 +84,7 @@ class PageUrlRequest extends FormRequest
             ->exists();
 
         if ($duplicated) {
-            $fail(__('cms::cms.slug_already_used'));
+            $fail(__('content-pages::pages.slug_already_used'));
         }
     }
 

@@ -43,8 +43,8 @@ defineProps<{
 const { t } = useI18n();
 
 const breadcrumbs = [
-    { label: t('cms::cms.nav_group') },
-    { label: t('cms::cms.nav_menus'), current: true },
+    { label: t('content-pages::pages.nav_group') },
+    { label: t('content-pages::pages.nav_menus'), current: true },
 ];
 </script>
 
@@ -52,10 +52,10 @@ const breadcrumbs = [
     <div data-screen-label="Menus" class="contents">
         <Breadcrumbs :items="breadcrumbs" />
 
-        <PageHeader :title="t('cms::cms.menus_title')" :description="t('cms::cms.menus_description')" icon="menu">
+        <PageHeader :title="t('content-pages::pages.menus_title')" :description="t('content-pages::pages.menus_description')" icon="menu">
             <template #actions>
                 <Link :href="urls.create">
-                    <Button variant="primary" icon="plus">{{ t('cms::cms.new_menu') }}</Button>
+                    <Button variant="primary" icon="plus">{{ t('content-pages::pages.new_menu') }}</Button>
                 </Link>
             </template>
         </PageHeader>
@@ -65,8 +65,8 @@ const breadcrumbs = [
 
             <DataTable :columns="columns" :rows="menus.data" :row-to="(row) => row.edit_url as string" :row-actions="tableActions">
                 <template #empty>
-                    <PageEmpty :title="t('cms::cms.menus_empty_title')">
-                        {{ t('cms::cms.menus_empty_description') }}
+                    <PageEmpty :title="t('content-pages::pages.menus_empty_title')">
+                        {{ t('content-pages::pages.menus_empty_description') }}
                     </PageEmpty>
                 </template>
 

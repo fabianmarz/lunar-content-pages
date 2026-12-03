@@ -23,7 +23,7 @@ class ViewOnStorefrontPageAction extends PageAction
 
     public function label(): string
     {
-        return __('cms::cms.action_view_storefront');
+        return __('content-pages::pages.action_view_storefront');
     }
 
     public function icon(): ?string
@@ -64,7 +64,7 @@ class ViewOnStorefrontPageAction extends PageAction
             return null;
         }
 
-        return route('panel.cms.storefront.view', [
+        return route('panel.content.storefront.view', [
             'type' => $type,
             'id' => $context->getKey(),
         ]);

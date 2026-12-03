@@ -26,7 +26,7 @@ class PageBulkController
             $request,
             PageStatus::Published,
             fn (Page $page) => $page->publish(),
-            'cms::cms.flash_bulk_published',
+            'content-pages::pages.flash_bulk_published',
         );
     }
 
@@ -36,7 +36,7 @@ class PageBulkController
             $request,
             PageStatus::Draft,
             fn (Page $page) => $page->unpublish(),
-            'cms::cms.flash_bulk_unpublished',
+            'content-pages::pages.flash_bulk_unpublished',
         );
     }
 
@@ -53,7 +53,7 @@ class PageBulkController
         foreach ($pages as $page) {
             try {
                 if ($page->pagesReferencingOwnMedia()->isNotEmpty()) {
-                    $skipped[] = $this->skip($page, __('cms::cms.skip_reason_media_in_use'));
+                    $skipped[] = $this->skip($page, __('content-pages::pages.skip_reason_media_in_use'));
 
                     continue;
                 }
@@ -61,14 +61,14 @@ class PageBulkController
                 $page->delete();
                 $processed++;
             } catch (PageHasChildren) {
-                $skipped[] = $this->skip($page, __('cms::cms.skip_reason_has_children'));
+                $skipped[] = $this->skip($page, __('content-pages::pages.skip_reason_has_children'));
             } catch (Throwable $e) {
                 report($e);
-                $skipped[] = $this->skip($page, __('cms::cms.skip_reason_error'));
+                $skipped[] = $this->skip($page, __('content-pages::pages.skip_reason_error'));
             }
         }
 
-        return $this->respond($processed, $skipped, 'cms::cms.flash_bulk_deleted');
+        return $this->respond($processed, $skipped, 'content-pages::pages.flash_bulk_deleted');
     }
 
     /**
@@ -89,7 +89,7 @@ class PageBulkController
                 $processed++;
             } catch (Throwable $e) {
                 report($e);
-                $skipped[] = $this->skip($page, __('cms::cms.skip_reason_error'));
+                $skipped[] = $this->skip($page, __('content-pages::pages.skip_reason_error'));
             }
         }
 
@@ -124,7 +124,7 @@ class PageBulkController
 
         if ($processed === 0) {
             return $skipMessage === null
-                ? back()->with('success', __('cms::cms.flash_bulk_nothing_changed'))
+                ? back()->with('success', __('content-pages::pages.flash_bulk_nothing_changed'))
                 : back()->with('error', $skipMessage);
         }
 
@@ -147,9 +147,9 @@ class PageBulkController
         $more = count($skipped) - count($listed);
 
         if ($more > 0) {
-            $list = __('cms::cms.flash_bulk_skipped_more', ['list' => $list, 'count' => $more]);
+            $list = __('content-pages::pages.flash_bulk_skipped_more', ['list' => $list, 'count' => $more]);
         }
 
-        return __('cms::cms.flash_bulk_skipped', ['list' => $list]);
+        return __('content-pages::pages.flash_bulk_skipped', ['list' => $list]);
     }
 }

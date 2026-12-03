@@ -7,7 +7,7 @@ use LunarContentPages\Models\Page;
 
 class RebuildPaths extends Command
 {
-    protected $signature = 'cms:rebuild-paths
+    protected $signature = 'content-pages:rebuild-paths
         {--fix-tree : Rebuild _lft/_rgt from parent_id first}';
 
     protected $description = 'Recompute the materialised page paths for every language (run after changing languages or importing pages)';

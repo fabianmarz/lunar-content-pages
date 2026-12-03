@@ -17,11 +17,11 @@ class PagePlacement
 
         if ($page !== null) {
             if ($parentId === $page->getKey()) {
-                return __('cms::cms.parent_id_self');
+                return __('content-pages::pages.parent_id_self');
             }
 
             if (self::isDescendantOf($parentId, $page)) {
-                return __('cms::cms.parent_id_descendant');
+                return __('content-pages::pages.parent_id_descendant');
             }
         }
 
@@ -29,7 +29,7 @@ class PagePlacement
         $subtreeHeight = $page?->subtreeHeight() ?? 0;
 
         if ($parent !== null && $parent->depth() + 1 + $subtreeHeight + 1 > Page::MAX_DEPTH) {
-            return __('cms::cms.parent_id_too_deep', ['max' => Page::MAX_DEPTH]);
+            return __('content-pages::pages.parent_id_too_deep', ['max' => Page::MAX_DEPTH]);
         }
 
         return null;
@@ -62,13 +62,13 @@ class PagePlacement
         $topLevel = $parentId === null || $parentId === $homeId;
 
         if ($topLevel && in_array(strtolower($value), array_map('strtolower', Languages::codes()), true)) {
-            return __('cms::cms.slug_reserved_language_code', ['slug' => $value]);
+            return __('content-pages::pages.slug_reserved_language_code', ['slug' => $value]);
         }
 
         $parentIds = $topLevel ? [null, $homeId] : [$parentId];
 
         return self::slugIsTaken($page, $code, $value, $parentIds)
-            ? __('cms::cms.slug_taken_under_parent')
+            ? __('content-pages::pages.slug_taken_under_parent')
             : null;
     }
 

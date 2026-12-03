@@ -126,7 +126,7 @@ onMounted(() => {
             <div
                 v-for="(block, i) in blocks"
                 :key="block.id"
-                class="cms-block relative rounded-xl border border-line bg-surface shadow-sm mb-3"
+                class="content-pages-block relative rounded-xl border border-line bg-surface shadow-sm mb-3"
             >
                 <div class="flex items-center gap-2 px-3 py-2 border-b border-line">
                     <span class="block-drag-handle cursor-grab active:cursor-grabbing text-ink-400 hover:text-ink-700">
@@ -171,7 +171,7 @@ onMounted(() => {
                 <!-- Insert trigger on the card's bottom edge → inserts after this block -->
                 <button
                     type="button"
-                    class="cms-block-add h-5 w-5 grid place-items-center rounded-full border border-line bg-surface text-ink-400 hover:text-ink-900 hover:border-ink-300"
+                    class="content-pages-block-add h-5 w-5 grid place-items-center rounded-full border border-line bg-surface text-ink-400 hover:text-ink-900 hover:border-ink-300"
                     :aria-label="`Insert block after ${meta(block.type).label}`"
                     @click="openMenu($event, i + 1)"
                 >
@@ -193,14 +193,14 @@ onMounted(() => {
             <div v-if="menu" :style="{ position: 'fixed', inset: '0', zIndex: 70 }" @click="menu = null" />
             <div
                 v-if="menu"
-                class="cms-menu rounded-md border border-line bg-surface shadow-md p-1"
+                class="content-pages-menu rounded-md border border-line bg-surface shadow-md p-1"
                 :style="{ position: 'fixed', top: menu.top + 'px', left: menu.left + 'px', transform: 'translateX(-50%)', zIndex: 80 }"
             >
                 <button
                     v-for="(type, key) in blockTypes"
                     :key="key"
                     type="button"
-                    class="cms-menu-item flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12.5px] text-ink-700"
+                    class="content-pages-menu-item flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12.5px] text-ink-700"
                     @click="insert(menu.index, key)"
                 >
                     <Icon :name="type.icon" cls="sm" /> {{ type.label }}

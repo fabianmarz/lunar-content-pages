@@ -11,7 +11,7 @@ use Lunar\Core\Models\Language;
  */
 class Languages
 {
-    private const string DEFAULT_CODE_KEY = 'lunar-cms.default-language-code';
+    private const string DEFAULT_CODE_KEY = 'content-pages.default-language-code';
 
     /**
      * @return Collection<int, Language>

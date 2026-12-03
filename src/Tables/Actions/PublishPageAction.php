@@ -17,7 +17,7 @@ class PublishPageAction extends TableAction
 
     public function label(): string
     {
-        return __('cms::cms.action_publish');
+        return __('content-pages::pages.action_publish');
     }
 
     public function position(): Position
@@ -45,6 +45,6 @@ class PublishPageAction extends TableAction
      */
     public function url(mixed $record = null): ?string
     {
-        return $record->status === PageStatus::Published ? null : route('panel.cms.pages.publish', $record);
+        return $record->status === PageStatus::Published ? null : route('panel.content.pages.publish', $record);
     }
 }

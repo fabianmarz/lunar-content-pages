@@ -20,7 +20,7 @@ const props = defineProps<{
 const emit = defineEmits<{ 'update:modelValue': [value: number | null] }>();
 
 // Provided by the page form: the shared id → preview map plus the upload endpoints.
-const context = inject<MediaContext>('cmsMedia', { media: {} });
+const context = inject<MediaContext>('contentMedia', { media: {} });
 
 // The media add-on is optional: its picker is resolved by name at runtime.
 const MediaPicker = window.LunarPanel.resolveExtensionComponent?.('media::MediaPicker');
@@ -90,7 +90,7 @@ const upload = async (event: Event): Promise<void> => {
 </script>
 
 <template>
-    <div class="space-y-2" :class="{ 'cms-invalid': invalid }">
+    <div class="space-y-2" :class="{ 'content-pages-invalid': invalid }">
         <div v-if="current" class="flex items-center gap-3">
             <img :src="current.url" alt="" class="h-16 w-16 rounded-md object-cover border border-line" />
             <span class="text-[12px] text-ink-500 truncate">{{ current.name }}</span>

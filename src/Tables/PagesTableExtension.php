@@ -13,7 +13,7 @@ use LunarContentPages\Tables\BulkActions\PublishPagesBulkAction;
 use LunarContentPages\Tables\BulkActions\UnpublishPagesBulkAction;
 
 /**
- * Registered for the `cms.pages.index` table id by ContentPagesSection::tableExtensions().
+ * Registered for the `content.pages.index` table id by ContentPagesSection::tableExtensions().
  */
 class PagesTableExtension extends TableExtension
 {

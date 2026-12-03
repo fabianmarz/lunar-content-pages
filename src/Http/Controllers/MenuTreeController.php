@@ -62,10 +62,10 @@ class MenuTreeController
             return true;
         });
 
-        $redirect = redirect()->route('panel.cms.menus.edit', $menu);
+        $redirect = redirect()->route('panel.content.menus.edit', $menu);
 
         return $saved
-            ? $redirect->with('success', __('cms::cms.menu_saved'))
-            : $redirect->with('error', __('cms::cms.menu_conflict'));
+            ? $redirect->with('success', __('content-pages::pages.menu_saved'))
+            : $redirect->with('error', __('content-pages::pages.menu_conflict'));
     }
 }

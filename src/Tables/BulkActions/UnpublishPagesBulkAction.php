@@ -15,7 +15,7 @@ class UnpublishPagesBulkAction extends TableBulkAction
 
     public function label(): string
     {
-        return __('cms::cms.bulk_unpublish');
+        return __('content-pages::pages.bulk_unpublish');
     }
 
     public function position(): Position
@@ -40,6 +40,6 @@ class UnpublishPagesBulkAction extends TableBulkAction
 
     public function url(): ?string
     {
-        return route('panel.cms.pages.bulk.unpublish');
+        return route('panel.content.pages.bulk.unpublish');
     }
 }

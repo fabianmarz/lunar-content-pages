@@ -3,9 +3,9 @@
 namespace LunarContentPages\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
-use LunarContentPages\ContentPagesSection;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use LunarContentPages\ContentPagesSection;
 use LunarContentPages\Models\Menu;
 
 class MenuStoreRequest extends FormRequest
@@ -56,7 +56,7 @@ class MenuStoreRequest extends FormRequest
     public static function handleMessages(): array
     {
         return [
-            'handle.regex' => __('cms::cms.menu_handle_invalid'),
+            'handle.regex' => __('content-pages::pages.menu_handle_invalid'),
         ];
     }
 }

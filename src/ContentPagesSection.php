@@ -27,7 +27,7 @@ class ContentPagesSection extends Section
      * Manifest permission gating routes (can: middleware) and the navigation
      * item together. Seeded by the pages migration on the staff guard.
      */
-    public const PERMISSION = 'cms:manage-pages';
+    public const PERMISSION = 'content:manage-pages';
 
     /**
      * Catalog record types that get storefront links, with the panel permission that
@@ -53,42 +53,42 @@ class ContentPagesSection extends Section
 
     public function key(): string
     {
-        return 'cms';
+        return 'content-pages';
     }
 
     public function label(): string
     {
-        return __('cms::cms.nav_group');
+        return __('content-pages::pages.nav_group');
     }
 
     public function navigation(NavigationRegistry $registry): void
     {
-        $registry->group('content', __('cms::cms.nav_group'));
+        $registry->group('content', __('content-pages::pages.nav_group'));
         $registry->addItem('content', new NavigationItem(
             key: 'pages',
-            label: 'cms::cms.nav_pages',
+            label: 'content-pages::pages.nav_pages',
             icon: 'globe',
-            route: 'panel.cms.pages.index',
+            route: 'panel.content.pages.index',
             permission: self::PERMISSION,
         ));
         $registry->addItem('content', new NavigationItem(
             key: 'menus',
-            label: 'cms::cms.nav_menus',
+            label: 'content-pages::pages.nav_menus',
             icon: 'menu',
-            route: 'panel.cms.menus.index',
+            route: 'panel.content.menus.index',
             permission: self::PERMISSION,
         ));
     }
 
     /**
      * Opt this add-on's lang groups into the panel's translations endpoint, so
-     * its Vue pages can translate through vue-i18n with `t('cms::cms.*')`.
+     * its Vue pages can translate through vue-i18n with `t('content-pages::pages.*')`.
      *
      * @return array<int, string>
      */
     public function langNamespaces(): array
     {
-        return ['cms'];
+        return ['content-pages'];
     }
 
     /**
@@ -97,8 +97,8 @@ class ContentPagesSection extends Section
     public function tableExtensions(): array
     {
         return [
-            'cms.pages.index' => [PagesTableExtension::class],
-            'cms.menus.index' => [MenusTableExtension::class],
+            'content.pages.index' => [PagesTableExtension::class],
+            'content.menus.index' => [MenusTableExtension::class],
         ];
     }
 
@@ -117,9 +117,9 @@ class ContentPagesSection extends Section
     public function routes(): ?Closure
     {
         return function (): void {
-            // Own group, not gated by `can:cms:manage-pages`: the controller authorises per type.
-            Route::prefix('cms/storefront')
-                ->name('panel.cms.storefront.')
+            // Own group, not gated by `can:content:manage-pages`: the controller authorises per type.
+            Route::prefix('content/storefront')
+                ->name('panel.content.storefront.')
                 ->group(function (): void {
                     Route::get('{type}/{id}/view', [StorefrontLinkController::class, 'view'])
                         ->where(['type' => 'product|brand|collection', 'id' => '[0-9]+'])
@@ -127,8 +127,8 @@ class ContentPagesSection extends Section
                 });
 
             Route::middleware('can:'.self::PERMISSION)
-                ->prefix('cms')
-                ->name('panel.cms.pages.')
+                ->prefix('content')
+                ->name('panel.content.pages.')
                 ->group(function (): void {
                     Route::get('pages', [PageController::class, 'index'])->name('index');
                     Route::get('pages/create', [PageController::class, 'create'])->name('create');
@@ -152,8 +152,8 @@ class ContentPagesSection extends Section
                 });
 
             Route::middleware('can:'.self::PERMISSION)
-                ->prefix('cms')
-                ->name('panel.cms.')
+                ->prefix('content')
+                ->name('panel.content.')
                 ->group(function (): void {
                     Route::get('menus', [MenuController::class, 'index'])->name('menus.index');
                     // Registered before the `menus/{menu}` routes so `create` never binds as a menu.

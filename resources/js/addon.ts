@@ -11,7 +11,7 @@ registerFieldType('repeater', RepeaterField);
 // The add-on shares the panel's compiled stylesheet: a utility class only
 // exists if the panel's own build emitted it. These rules cover the custom
 // sizes/spacings/states we use that the panel doesn't ship — scoped to our
-// markup via the cms-* wrapper and arbitrary-value class names we invented.
+// markup via the content-pages-* wrapper and arbitrary-value class names we invented.
 const styles = `
 /* text sizes the panel doesn't emit */
 .text-\\[13px\\]{font-size:13px}.text-\\[12\\.5px\\]{font-size:12.5px}
@@ -39,34 +39,34 @@ const styles = `
 .lg\\:grid-cols-\\[minmax\\(0\\,1fr\\)_320px\\]{grid-template-columns:minmax(0,1fr) 320px}
 .lg\\:grid-cols-\\[320px_minmax\\(0\\,1fr\\)\\]{grid-template-columns:320px minmax(0,1fr)}
 .lg\\:px-7{padding-inline:1.75rem}.lg\\:sticky{position:sticky}
-.cms-menu-sticky{max-height:calc(100vh - 76px);overflow-y:auto}}
+.content-pages-menu-sticky{max-height:calc(100vh - 76px);overflow-y:auto}}
 /* component pieces */
-.cms-url-row{display:flex;align-items:center;gap:.5rem;min-width:0}
-.cms-url-locale{flex:none;border:1px solid var(--color-line-strong);border-radius:4px;padding:0 .35rem;font-size:10px;line-height:1.1rem;text-transform:uppercase;color:var(--color-ink-500)}
-.cms-url-link{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--color-ink-500)}
-.cms-url-link:hover{color:var(--color-ink-900);text-decoration:underline}
+.content-pages-url-row{display:flex;align-items:center;gap:.5rem;min-width:0}
+.content-pages-url-locale{flex:none;border:1px solid var(--color-line-strong);border-radius:4px;padding:0 .35rem;font-size:10px;line-height:1.1rem;text-transform:uppercase;color:var(--color-ink-500)}
+.content-pages-url-link{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--color-ink-500)}
+.content-pages-url-link:hover{color:var(--color-ink-900);text-decoration:underline}
 .tracking-wide{letter-spacing:.025em}.break-all{word-break:break-all}
-.cms-section:first-child{padding-top:.25rem}.cms-section:last-child{border-bottom:0;padding-bottom:1.75rem}
+.content-pages-section:first-child{padding-top:.25rem}.content-pages-section:last-child{border-bottom:0;padding-bottom:1.75rem}
 .mb-1\\.5{margin-bottom:.375rem}
-.cms-block-add{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);z-index:10;opacity:0;transition:opacity .1s}
-.cms-block:hover .cms-block-add,.cms-block-add:focus-visible{opacity:1}
-.cms-menu{min-width:10rem}
-.cms-tree-nested{margin-left:1.5rem;border-left:1px solid var(--color-line-strong)}
-.cms-tree-nested:empty{min-height:10px}
+.content-pages-block-add{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);z-index:10;opacity:0;transition:opacity .1s}
+.content-pages-block:hover .content-pages-block-add,.content-pages-block-add:focus-visible{opacity:1}
+.content-pages-menu{min-width:10rem}
+.content-pages-tree-nested{margin-left:1.5rem;border-left:1px solid var(--color-line-strong)}
+.content-pages-tree-nested:empty{min-height:10px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.cms-menu-pages{max-height:18rem;overflow-y:auto}
-.cms-menu-chip,.cms-missing-chip{display:inline-flex;flex:none;align-items:center;gap:.25rem;border:1px solid var(--color-line-strong);border-radius:4px;padding:0 .35rem;font-size:10.5px;line-height:1.1rem;color:var(--color-ink-500)}
-.cms-menu-row:hover{background:var(--color-surface-2)}
-.cms-menu-row-error{box-shadow:inset 3px 0 0 var(--color-danger)}
-.cms-tree-denied{outline:2px dashed var(--color-danger);outline-offset:-2px;cursor:not-allowed}
-.cms-block .tiptap{min-height:6rem;outline:none}
-.cms-block .tiptap p{margin:0 0 .5em}
-.cms-block .tiptap h2{font-size:1.15rem;font-weight:600;margin:.6em 0 .3em}
-.cms-block .tiptap h3{font-size:1rem;font-weight:600;margin:.6em 0 .3em}
-.cms-block .tiptap ul,.cms-block .tiptap ol{padding-left:1.25em;margin:0 0 .5em}
-.cms-block .tiptap ul{list-style:disc}.cms-block .tiptap ol{list-style:decimal}
-.cms-block .tiptap blockquote{border-left:3px solid var(--color-line-strong);padding-left:.75em;margin:0 0 .5em;color:var(--color-ink-500)}
-.cms-block .tiptap a{text-decoration:underline}
+.content-pages-menu-pages{max-height:18rem;overflow-y:auto}
+.content-pages-menu-chip,.content-pages-missing-chip{display:inline-flex;flex:none;align-items:center;gap:.25rem;border:1px solid var(--color-line-strong);border-radius:4px;padding:0 .35rem;font-size:10.5px;line-height:1.1rem;color:var(--color-ink-500)}
+.content-pages-menu-row:hover{background:var(--color-surface-2)}
+.content-pages-menu-row-error{box-shadow:inset 3px 0 0 var(--color-danger)}
+.content-pages-tree-denied{outline:2px dashed var(--color-danger);outline-offset:-2px;cursor:not-allowed}
+.content-pages-block .tiptap{min-height:6rem;outline:none}
+.content-pages-block .tiptap p{margin:0 0 .5em}
+.content-pages-block .tiptap h2{font-size:1.15rem;font-weight:600;margin:.6em 0 .3em}
+.content-pages-block .tiptap h3{font-size:1rem;font-weight:600;margin:.6em 0 .3em}
+.content-pages-block .tiptap ul,.content-pages-block .tiptap ol{padding-left:1.25em;margin:0 0 .5em}
+.content-pages-block .tiptap ul{list-style:disc}.content-pages-block .tiptap ol{list-style:decimal}
+.content-pages-block .tiptap blockquote{border-left:3px solid var(--color-line-strong);padding-left:.75em;margin:0 0 .5em;color:var(--color-ink-500)}
+.content-pages-block .tiptap a{text-decoration:underline}
 `;
 
 const styleEl = document.createElement('style');
@@ -76,9 +76,9 @@ document.head.appendChild(styleEl);
 // Registration must be eager: the panel resolves the initial page on
 // DOMContentLoaded, so anything deferred to booting() runs too late.
 window.LunarPanel.registerPages({
-    'cms::Pages/Index': IndexPage,
-    'cms::Pages/Form': FormPage,
-    'cms::Menus/Index': MenusIndexPage,
-    'cms::Menus/Edit': MenusEditPage,
+    'content-pages::Pages/Index': IndexPage,
+    'content-pages::Pages/Form': FormPage,
+    'content-pages::Menus/Index': MenusIndexPage,
+    'content-pages::Menus/Edit': MenusEditPage,
 });
 

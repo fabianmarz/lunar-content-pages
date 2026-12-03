@@ -16,7 +16,7 @@ import {
     StatusBadge,
     TextInput,
 } from '@lunarphp/panel';
-import CmsBulkActionsToolbar, { type BulkAction } from '../components/CmsBulkActionsToolbar.vue';
+import PagesBulkActionsToolbar, { type BulkAction } from '../components/PagesBulkActionsToolbar.vue';
 import PageTreeSortable, { type PageMove, type PageTreeNode } from '../components/PageTreeSortable.vue';
 
 interface BreadcrumbItem {
@@ -84,7 +84,7 @@ const missingCodes = (row: { missing_languages?: string[] }): string =>
 
 const storedView = (() => {
     try {
-        return localStorage.getItem('cms_pages_view');
+        return localStorage.getItem('content_pages_view');
     } catch {
         return null;
     }
@@ -94,7 +94,7 @@ const reorderMode = ref(false);
 const reorderBusy = ref(false);
 const collapsedIds = ref<Set<number>>((() => {
     try {
-        const stored: unknown = JSON.parse(localStorage.getItem('cms_pages_collapsed') ?? '[]');
+        const stored: unknown = JSON.parse(localStorage.getItem('content_pages_collapsed') ?? '[]');
 
         return new Set(Array.isArray(stored) ? stored.filter((id): id is number => Number.isInteger(id)) : []);
     } catch {
@@ -119,23 +119,23 @@ onMounted(() => {
 });
 
 const breadcrumbs: BreadcrumbItem[] = [
-    { label: t('cms::cms.nav_group') },
-    { label: t('cms::cms.nav_pages'), current: true },
+    { label: t('content-pages::pages.nav_group') },
+    { label: t('content-pages::pages.nav_pages'), current: true },
 ];
 
 const statusOptions = [
-    { value: 'all', label: t('cms::cms.filter_all_statuses') },
-    { value: 'published', label: t('cms::cms.status_published') },
-    { value: 'draft', label: t('cms::cms.status_draft') },
+    { value: 'all', label: t('content-pages::pages.filter_all_statuses') },
+    { value: 'published', label: t('content-pages::pages.status_published') },
+    { value: 'draft', label: t('content-pages::pages.status_draft') },
 ];
 
 const listSortOptions: { value: string; label: string; sort?: string; direction?: string }[] = [
-    { value: 'recent', label: t('cms::cms.sort_recent'), sort: 'created_at', direction: 'desc' },
-    { value: 'title', label: t('cms::cms.sort_title'), sort: 'title', direction: 'asc' },
-    { value: 'published', label: t('cms::cms.sort_published'), sort: 'published_at', direction: 'desc' },
+    { value: 'recent', label: t('content-pages::pages.sort_recent'), sort: 'created_at', direction: 'desc' },
+    { value: 'title', label: t('content-pages::pages.sort_title'), sort: 'title', direction: 'asc' },
+    { value: 'published', label: t('content-pages::pages.sort_published'), sort: 'published_at', direction: 'desc' },
 ];
 // Tree order sends no sort: the server only keeps the tree when no explicit sort is requested.
-const treeSortOption = { value: 'tree', label: t('cms::cms.sort_tree') };
+const treeSortOption = { value: 'tree', label: t('content-pages::pages.sort_tree') };
 const sortOptions = computed(() => (viewMode.value === 'tree' ? [treeSortOption, ...listSortOptions] : listSortOptions));
 const defaultSortKey = (): string => (viewMode.value === 'tree' ? 'tree' : 'recent');
 
@@ -208,7 +208,7 @@ const setView = (view: 'list' | 'tree'): void => {
     sortKey.value = defaultSortKey();
 
     try {
-        localStorage.setItem('cms_pages_view', view);
+        localStorage.setItem('content_pages_view', view);
     } catch {
         // Persistence is best-effort.
     }
@@ -239,7 +239,7 @@ const toggleCollapsed = (id: number): void => {
     }
 
     try {
-        localStorage.setItem('cms_pages_collapsed', JSON.stringify([...next]));
+        localStorage.setItem('content_pages_collapsed', JSON.stringify([...next]));
     } catch {
         // Persistence is best-effort.
     }
@@ -306,9 +306,9 @@ const movePage = (move: PageMove): void => {
 };
 
 const kpiCards = computed(() => [
-    { key: 'total' as const, label: t('cms::cms.kpi_total_label'), value: props.kpis.total, hint: t('cms::cms.kpi_total_hint'), tone: 'neutral' as const, icon: 'globe' },
-    { key: 'published' as const, label: t('cms::cms.kpi_published_label'), value: props.kpis.published, hint: t('cms::cms.kpi_published_hint'), tone: 'sage' as const, icon: 'check' },
-    { key: 'draft' as const, label: t('cms::cms.kpi_draft_label'), value: props.kpis.draft, hint: t('cms::cms.kpi_draft_hint'), tone: 'warn' as const, icon: 'edit' },
+    { key: 'total' as const, label: t('content-pages::pages.kpi_total_label'), value: props.kpis.total, hint: t('content-pages::pages.kpi_total_hint'), tone: 'neutral' as const, icon: 'globe' },
+    { key: 'published' as const, label: t('content-pages::pages.kpi_published_label'), value: props.kpis.published, hint: t('content-pages::pages.kpi_published_hint'), tone: 'sage' as const, icon: 'check' },
+    { key: 'draft' as const, label: t('content-pages::pages.kpi_draft_label'), value: props.kpis.draft, hint: t('content-pages::pages.kpi_draft_hint'), tone: 'warn' as const, icon: 'edit' },
 ]);
 </script>
 
@@ -322,10 +322,10 @@ const kpiCards = computed(() => [
             </template>
         </Breadcrumbs>
 
-        <PageHeader :title="t('cms::cms.title')" :description="t('cms::cms.description')" icon="globe">
+        <PageHeader :title="t('content-pages::pages.title')" :description="t('content-pages::pages.description')" icon="globe">
             <template #actions>
                 <Link :href="urls.create">
-                    <Button variant="primary" icon="plus">{{ t('cms::cms.new_page') }}</Button>
+                    <Button variant="primary" icon="plus">{{ t('content-pages::pages.new_page') }}</Button>
                 </Link>
             </template>
         </PageHeader>
@@ -350,39 +350,39 @@ const kpiCards = computed(() => [
             <div class="flex flex-wrap items-center gap-2 mb-4 min-h-[34px]">
                 <template v-if="!(hasBulkActions && selected.length)">
                     <div class="flex-1 max-w-[280px] min-w-[180px]">
-                        <TextInput v-model="q" clearable :placeholder="t('cms::cms.search_placeholder')">
+                        <TextInput v-model="q" clearable :placeholder="t('content-pages::pages.search_placeholder')">
                             <template #prefix><Icon name="search" cls="sm" /></template>
                         </TextInput>
                     </div>
-                    <FilterDropdown v-model="statusFilter" :label="t('cms::cms.filter_status')" :options="statusOptions" default-value="all" />
+                    <FilterDropdown v-model="statusFilter" :label="t('content-pages::pages.filter_status')" :options="statusOptions" default-value="all" />
                     <FilterDropdown v-model="sortKey" :label="t('common.sort')" :options="sortOptions" :default-value="defaultSortKey()" />
                     <button
                         v-if="hasActiveFilters"
                         type="button"
                         class="text-[12px] text-ink-500 underline underline-offset-2 whitespace-nowrap rounded-sm hover:text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/35"
                         @click="clearFilters"
-                    >{{ t('cms::cms.clear_filters') }}</button>
+                    >{{ t('content-pages::pages.clear_filters') }}</button>
                     <div class="flex-1" />
-                    <div class="inline-flex p-0.5 rounded-md border border-line bg-surface-2" role="group" :aria-label="t('cms::cms.view_toggle_label')">
+                    <div class="inline-flex p-0.5 rounded-md border border-line bg-surface-2" role="group" :aria-label="t('content-pages::pages.view_toggle_label')">
                         <button
                             type="button"
                             :aria-pressed="viewMode === 'list'"
                             :class="['px-2 py-1 rounded text-[11.5px]', viewMode === 'list' ? 'bg-surface shadow-sm text-ink-900' : 'text-ink-500 hover:text-ink-900']"
                             @click="setView('list')"
-                        >{{ t('cms::cms.view_list') }}</button>
+                        >{{ t('content-pages::pages.view_list') }}</button>
                         <button
                             type="button"
                             :aria-pressed="viewMode === 'tree'"
                             :class="['px-2 py-1 rounded text-[11.5px]', viewMode === 'tree' ? 'bg-surface shadow-sm text-ink-900' : 'text-ink-500 hover:text-ink-900']"
                             @click="setView('tree')"
-                        >{{ t('cms::cms.view_tree') }}</button>
+                        >{{ t('content-pages::pages.view_tree') }}</button>
                     </div>
-                    <Button v-if="canReorder" size="sm" icon="grip" @click="enterReorder">{{ t('cms::cms.reorder') }}</Button>
-                    <Button v-if="reordering" size="sm" icon="check" @click="reorderMode = false">{{ t('cms::cms.reorder_done') }}</Button>
-                    <span class="text-[11.5px] text-ink-500 whitespace-nowrap">{{ t('cms::cms.count_of', { shown: pages.total, total: totalCount }) }}</span>
+                    <Button v-if="canReorder" size="sm" icon="grip" @click="enterReorder">{{ t('content-pages::pages.reorder') }}</Button>
+                    <Button v-if="reordering" size="sm" icon="check" @click="reorderMode = false">{{ t('content-pages::pages.reorder_done') }}</Button>
+                    <span class="text-[11.5px] text-ink-500 whitespace-nowrap">{{ t('content-pages::pages.count_of', { shown: pages.total, total: totalCount }) }}</span>
                 </template>
 
-                <CmsBulkActionsToolbar
+                <PagesBulkActionsToolbar
                     v-else
                     :actions="tableBulkActions"
                     :selected="selected"
@@ -393,7 +393,7 @@ const kpiCards = computed(() => [
 
             <div v-if="reordering" class="bg-surface border border-line rounded-xl shadow-sm overflow-hidden">
                 <div class="px-3.5 py-2.5 bg-surface-2 border-b border-line text-[11px] uppercase tracking-[0.06em] text-ink-500 font-medium">
-                    {{ t('cms::cms.reorder_help') }}
+                    {{ t('content-pages::pages.reorder_help') }}
                 </div>
                 <PageTreeSortable :nodes="treeNodes" :parent-id="null" :depth="0" :max-depth="maxDepth" :busy="reorderBusy" @move="movePage" />
             </div>
@@ -409,10 +409,10 @@ const kpiCards = computed(() => [
                 @update:selected="selected = $event"
             >
                 <template #empty>
-                    <PageEmpty :title="hasActiveFilters ? t('cms::cms.empty_title') : t('cms::cms.empty_none_title')">
-                        {{ hasActiveFilters ? t('cms::cms.empty_description') : t('cms::cms.empty_none_description') }}
+                    <PageEmpty :title="hasActiveFilters ? t('content-pages::pages.empty_title') : t('content-pages::pages.empty_none_title')">
+                        {{ hasActiveFilters ? t('content-pages::pages.empty_description') : t('content-pages::pages.empty_none_description') }}
                         <div v-if="hasActiveFilters" class="mt-3">
-                            <Button @click="clearFilters">{{ t('cms::cms.clear_filters') }}</Button>
+                            <Button @click="clearFilters">{{ t('content-pages::pages.clear_filters') }}</Button>
                         </div>
                     </PageEmpty>
                 </template>
@@ -425,19 +425,19 @@ const kpiCards = computed(() => [
                             class="inline-flex items-center justify-center w-4 h-4 text-ink-500 hover:text-ink-900 transition-transform"
                             :class="collapsedIds.has(row.id) ? '' : 'rotate-90'"
                             :aria-expanded="!collapsedIds.has(row.id)"
-                            :aria-label="`${collapsedIds.has(row.id) ? t('cms::cms.expand') : t('cms::cms.collapse')}: ${row.title}`"
+                            :aria-label="`${collapsedIds.has(row.id) ? t('content-pages::pages.expand') : t('content-pages::pages.collapse')}: ${row.title}`"
                             @click.stop.prevent="toggleCollapsed(row.id)"
                         ><Icon name="chevRight" cls="sm" /></button>
                         <span v-else-if="treeActive" class="w-4 h-4" />
                         <span class="truncate" :class="row.filter_match === false || row.title_missing ? 'text-ink-400' : ''">{{ row.title }}</span>
                         <span
                             v-if="row.missing_languages?.length"
-                            class="cms-missing-chip font-mono uppercase"
+                            class="content-pages-missing-chip font-mono uppercase"
                             data-testid="missing-languages"
-                            :title="t('cms::cms.missing_translation_tooltip', { languages: missingCodes(row) })"
+                            :title="t('content-pages::pages.missing_translation_tooltip', { languages: missingCodes(row) })"
                         >
                             <span aria-hidden="true">{{ row.missing_languages.join(' ') }}</span>
-                            <span class="sr-only">{{ t('cms::cms.missing_translation_badge', { languages: missingCodes(row) }) }}</span>
+                            <span class="sr-only">{{ t('content-pages::pages.missing_translation_badge', { languages: missingCodes(row) }) }}</span>
                         </span>
                     </div>
                 </template>

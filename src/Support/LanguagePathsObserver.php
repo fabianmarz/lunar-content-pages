@@ -11,11 +11,11 @@ use LunarContentPages\Models\Page;
  * made or unmade the default, or deleted. Runs inline (no queue) and is idempotent.
  *
  * It returns early while `pages.paths` does not exist: the app migration that makes German the
- * default saves Language models and sorts before the CMS migration that adds the column, so on an
+ * default saves Language models and sorts before the content pages migration that adds the column, so on an
  * existing install both run in one `migrate` and an unguarded rebuild would break the first.
  *
  * Bulk writes that bypass model events (`Language::query()->update()`, `withoutEvents`) are not seen:
- * `cms:rebuild-paths` remains the manual fallback.
+ * `content-pages:rebuild-paths` remains the manual fallback.
  */
 final class LanguagePathsObserver
 {

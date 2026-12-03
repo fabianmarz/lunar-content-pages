@@ -16,7 +16,7 @@ class ViewPageAction extends TableAction
 
     public function label(): string
     {
-        return __('cms::cms.action_view');
+        return __('content-pages::pages.action_view');
     }
 
     public function position(): Position
@@ -44,6 +44,6 @@ class ViewPageAction extends TableAction
      */
     public function url(mixed $record = null): ?string
     {
-        return $record->url() === null ? null : route('panel.cms.pages.view', $record);
+        return $record->url() === null ? null : route('panel.content.pages.view', $record);
     }
 }

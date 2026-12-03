@@ -15,7 +15,7 @@ class DeletePagesBulkAction extends TableBulkAction
 
     public function label(): string
     {
-        return __('cms::cms.bulk_delete');
+        return __('content-pages::pages.bulk_delete');
     }
 
     public function position(): Position
@@ -40,11 +40,11 @@ class DeletePagesBulkAction extends TableBulkAction
 
     public function url(): ?string
     {
-        return route('panel.cms.pages.bulk.destroy');
+        return route('panel.content.pages.bulk.destroy');
     }
 
     public function confirmationMessage(): ?string
     {
-        return __('cms::cms.confirm_bulk_delete');
+        return __('content-pages::pages.confirm_bulk_delete');
     }
 }

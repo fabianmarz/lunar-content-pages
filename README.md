@@ -34,24 +34,15 @@ package isn't on Packagist yet, so point composer at the repository first:
 ```bash
 composer require fabianmarz/lunar-content-pages:dev-main
 php artisan migrate           # pages, menus and navigation items
-php artisan lunar:panel:link  # symlinks the compiled bundle into public/vendor/lunar-panel/cms
+php artisan lunar:panel:link  # symlinks the compiled bundle into public/vendor/lunar-panel/content-pages
 ```
 
 `ContentPagesServiceProvider` is auto-discovered. It registers the panel
-section, routes under `/panel/cms`, translations (`cms::cms.*`) and migrations.
-Pages and Menus appear under **Content** in the panel navigation, gated by the
-`cms:manage-pages` permission (seeded for the staff guard by the migration).
-The frontend bundle ships prebuilt, so consumers need no npm step.
-
-The internal identifiers (`cms` route prefix, translation namespace, permission,
-panel asset key) are kept from the package's earlier name so existing installs
-and permission assignments keep working.
-
-### Upgrading from `lunar-cms`
-
-The namespace changed from `LunarCms` to `LunarContentPages`. Update imports and
-the composer requirement; the included migration repoints existing url and media
-rows from the old page class name.
+section, routes under `/panel/content`, translations (`content-pages::pages.*`)
+and migrations. Pages and Menus appear under **Content** in the panel
+navigation, gated by the `content:manage-pages` permission (seeded for the staff
+guard by the migration). The frontend bundle ships prebuilt, so consumers need
+no npm step.
 
 ## Integration points
 
@@ -79,8 +70,8 @@ npm run dev        # vite build --watch while editing JS
 ```
 
 PHP formatting after changes: `vendor/bin/pint --dirty --format agent` from the
-app root. The feature tests live in the host application (`tests/Feature/Cms*`)
-because they need a full Lunar panel; run them with `php artisan test --filter=Cms`.
+app root. The feature tests live in the host application (`tests/Feature/Content*`)
+because they need a full Lunar panel; run them with `php artisan test --filter=Content`.
 
 ## Architecture
 
@@ -106,12 +97,12 @@ adding a type.
 
 ## Pages index
 
-The index is a server-driven Lunar table with the id `cms.pages.index`. Other
+The index is a server-driven Lunar table with the id `content.pages.index`. Other
 add-ons can extend it (columns, filters, row and bulk actions) with a Panel
 table extension registered for that id.
 
-- **Bulk actions** post the selected ids to `panel.cms.pages.bulk.publish`,
-  `panel.cms.pages.bulk.unpublish` and `panel.cms.pages.bulk.destroy`. They are
+- **Bulk actions** post the selected ids to `panel.content.pages.bulk.publish`,
+  `panel.content.pages.bulk.unpublish` and `panel.content.pages.bulk.destroy`. They are
   registered before the `pages/{page}` routes on purpose. A batch never aborts:
   pages that cannot be processed (for example a delete blocked by images used on
   other pages) are skipped and named in the result message.
@@ -120,7 +111,7 @@ table extension registered for that id.
   the action stays hidden. It is also hidden for drafts, which would 404.
 - **Compiled bundle**: `build/` is committed. After changing any Vue file run
   `npm run build` in `packages/content-pages` and commit the result.
-  `CmsBulkActionsToolbar.vue` is a copy of Lunar's toolbar, which the panel does
+  `PagesBulkActionsToolbar.vue` is a copy of Lunar's toolbar, which the panel does
   not export yet.
 
 ## Adding a block (pure PHP)
@@ -305,7 +296,7 @@ or at runtime from another add-on (it is `shallowReactive`, so late
 registration re-renders open forms):
 
 ```ts
-import { registerFieldType } from 'cms/components/fields';
+import { registerFieldType } from 'content-pages/components/fields';
 registerFieldType('color', ColorField);
 ```
 
@@ -337,14 +328,14 @@ the page's Save button.
 
 Product, brand and collection edit pages get a **View page** header button
 (opens the default-language storefront URL in the same tab through
-`panel.cms.storefront.view`). It is gated by the catalog permission of the
+`panel.content.storefront.view`). It is gated by the catalog permission of the
 record type and hidden when the record has no public URL (drafts, no url row).
 Per-language URLs are not listed separately: Lunar's URL slugs card already
 shows each slug's storefront link.
 
 - The package holds no URL logic. The host binds
   `LunarContentPages\Contracts\StorefrontUrlResolver`; `modelUrl(Model $model, ?string $locale)`
-  returns the absolute URL or `null`. Without that binding the CMS cannot link at all.
+  returns the absolute URL or `null`. Without that binding the package cannot link at all.
 - Which types are linkable is the host's policy (`storefront.linkable_types`).
   Brands are off by default because the Blade storefront has no brand route,
   so brand pages show no button until the host enables them.

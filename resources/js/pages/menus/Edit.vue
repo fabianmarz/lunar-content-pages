@@ -126,9 +126,9 @@ const errorsByKey = computed<Record<string, string[]>>(() => {
 const itemsWithErrors = computed(() => Object.keys(errorsByKey.value).length);
 
 const breadcrumbs = computed<BreadcrumbItem[]>(() => [
-    { label: t('cms::cms.nav_group') },
-    { label: t('cms::cms.nav_menus'), href: props.urls.index },
-    { label: props.menu?.name || t('cms::cms.new_menu'), current: true },
+    { label: t('content-pages::pages.nav_group') },
+    { label: t('content-pages::pages.nav_menus'), href: props.urls.index },
+    { label: props.menu?.name || t('content-pages::pages.new_menu'), current: true },
 ]);
 
 const onAdd = (nodes: MenuNode[]): void => {
@@ -259,20 +259,20 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeavi
     <div class="contents">
         <Breadcrumbs :items="breadcrumbs">
             <template #actions>
-                <span v-if="isEdit && dirty" class="hidden sm:inline text-[11.5px] text-warn-ink" role="status">{{ t('cms::cms.menu_unsaved') }}</span>
-                <Button type="submit" variant="primary" form="cms-menu-form" :disabled="form.processing">
-                    {{ isEdit ? t('cms::cms.menu_save') : t('cms::cms.menu_create') }}
+                <span v-if="isEdit && dirty" class="hidden sm:inline text-[11.5px] text-warn-ink" role="status">{{ t('content-pages::pages.menu_unsaved') }}</span>
+                <Button type="submit" variant="primary" form="content-pages-menu-form" :disabled="form.processing">
+                    {{ isEdit ? t('content-pages::pages.menu_save') : t('content-pages::pages.menu_create') }}
                 </Button>
             </template>
         </Breadcrumbs>
 
-        <PageHeader :title="menu?.name || t('cms::cms.new_menu')" icon="menu">
+        <PageHeader :title="menu?.name || t('content-pages::pages.new_menu')" icon="menu">
             <template v-if="menu" #description>
                 <span class="font-mono">{{ menu.handle }}</span>
             </template>
             <template #actions>
                 <Button v-if="isEdit" icon="trash" class="!text-danger" :disabled="form.processing" @click="confirmingDelete = true">
-                    {{ t('cms::cms.action_delete') }}
+                    {{ t('content-pages::pages.action_delete') }}
                 </Button>
             </template>
         </PageHeader>
@@ -280,25 +280,25 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeavi
         <div class="px-4 sm:px-5 lg:px-7 max-w-[1400px] w-full mx-auto pt-5 pb-7">
             <PageZone region="main" position="before" />
 
-            <form id="cms-menu-form" @submit.prevent="submit">
+            <form id="content-pages-menu-form" @submit.prevent="submit">
                 <div
                     v-if="itemsWithErrors > 0"
                     role="alert"
                     class="mb-4 rounded-lg border border-danger px-3 py-2 text-[12px] text-danger"
                 >
-                    {{ t('cms::cms.menu_errors_summary', { count: itemsWithErrors }) }}
+                    {{ t('content-pages::pages.menu_errors_summary', { count: itemsWithErrors }) }}
                 </div>
                 <p v-if="form.errors.revision" role="alert" class="mb-4 text-[12px] text-danger">{{ form.errors.revision }}</p>
 
-                <Section :title="t('cms::cms.menu_details_title')">
+                <Section :title="t('content-pages::pages.menu_details_title')">
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
-                            <FieldLabel>{{ t('cms::cms.menu_name_label') }}</FieldLabel>
+                            <FieldLabel>{{ t('content-pages::pages.menu_name_label') }}</FieldLabel>
                             <TextInput v-model="form.name" :invalid="!!form.errors.name" />
                             <p v-if="form.errors.name" class="mt-1 text-[11px] text-danger">{{ form.errors.name }}</p>
                         </div>
                         <div>
-                            <FieldLabel :hint="t('cms::cms.menu_handle_hint')">{{ t('cms::cms.menu_handle_label') }}</FieldLabel>
+                            <FieldLabel :hint="t('content-pages::pages.menu_handle_hint')">{{ t('content-pages::pages.menu_handle_label') }}</FieldLabel>
                             <TextInput v-model="form.handle" mono :invalid="!!form.errors.handle" />
                             <p v-if="form.errors.handle" class="mt-1 text-[11px] text-danger">{{ form.errors.handle }}</p>
                         </div>
@@ -308,15 +308,15 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeavi
                         role="status"
                         class="mt-4 rounded-lg border border-warn-border bg-warn-soft px-3 py-2 text-[12px] text-warn-ink"
                     >
-                        {{ t('cms::cms.menu_handle_changed_warning') }}
+                        {{ t('content-pages::pages.menu_handle_changed_warning') }}
                     </div>
                 </Section>
 
-                <p v-if="!isEdit" class="mt-4 text-[12.5px] text-ink-500">{{ t('cms::cms.menu_save_first') }}</p>
+                <p v-if="!isEdit" class="mt-4 text-[12.5px] text-ink-500">{{ t('content-pages::pages.menu_save_first') }}</p>
 
                 <div v-else class="mt-6 flex flex-col gap-8 lg:grid lg:grid-cols-[320px_minmax(0,1fr)]">
                     <aside class="min-w-0">
-                        <div class="cms-menu-sticky lg:sticky lg:top-[60px]">
+                        <div class="content-pages-menu-sticky lg:sticky lg:top-[60px]">
                             <MenuAddItems
                                 :pages="pages"
                                 :languages="languages"
@@ -330,30 +330,30 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeavi
                     <div class="min-w-0">
                         <div class="bg-surface border border-line rounded-xl shadow-sm overflow-hidden">
                             <div class="flex flex-wrap items-center gap-2 px-3.5 py-2.5 bg-surface-2 border-b border-line">
-                                <h2 class="m-0 text-sm font-semibold text-ink-900">{{ t('cms::cms.menu_items_title') }}</h2>
+                                <h2 class="m-0 text-sm font-semibold text-ink-900">{{ t('content-pages::pages.menu_items_title') }}</h2>
                                 <span class="text-[11.5px] text-ink-500">{{ itemCount }}</span>
-                                <StatusBadge v-if="flaggedCounts.missing" tone="warn" dot>{{ flaggedCounts.missing }} {{ t('cms::cms.menu_target_missing_badge') }}</StatusBadge>
-                                <StatusBadge v-if="flaggedCounts.unpublished" tone="warn" dot>{{ flaggedCounts.unpublished }} {{ t('cms::cms.menu_target_unpublished_badge') }}</StatusBadge>
-                                <StatusBadge v-if="checkCode && missingCount > 0" tone="warn" dot>{{ t('cms::cms.menu_missing_summary', { language: checkCode.toUpperCase(), count: missingCount }) }}</StatusBadge>
+                                <StatusBadge v-if="flaggedCounts.missing" tone="warn" dot>{{ flaggedCounts.missing }} {{ t('content-pages::pages.menu_target_missing_badge') }}</StatusBadge>
+                                <StatusBadge v-if="flaggedCounts.unpublished" tone="warn" dot>{{ flaggedCounts.unpublished }} {{ t('content-pages::pages.menu_target_unpublished_badge') }}</StatusBadge>
+                                <StatusBadge v-if="checkCode && missingCount > 0" tone="warn" dot>{{ t('content-pages::pages.menu_missing_summary', { language: checkCode.toUpperCase(), count: missingCount }) }}</StatusBadge>
                                 <div class="flex-1" />
                                 <select
                                     v-if="checkableLanguages.length > 0"
                                     v-model="checkCode"
                                     class="h-[22px] px-1 border border-line-strong rounded-md bg-surface text-[10.5px] font-mono uppercase tracking-wide text-ink-700 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sage/35"
-                                    :aria-label="t('cms::cms.menu_check_language')"
-                                    :title="t('cms::cms.menu_check_language')"
+                                    :aria-label="t('content-pages::pages.menu_check_language')"
+                                    :title="t('content-pages::pages.menu_check_language')"
                                 >
                                     <option v-for="language in checkableLanguages" :key="language.code" :value="language.code" :title="language.name ?? language.code">
                                         {{ language.code.toUpperCase() }}
                                     </option>
                                 </select>
                                 <template v-if="itemCount > 0">
-                                    <Button size="sm" @click="collapsed = new Set()">{{ t('cms::cms.menu_expand_all') }}</Button>
-                                    <Button size="sm" @click="collapseAll">{{ t('cms::cms.menu_collapse_all') }}</Button>
+                                    <Button size="sm" @click="collapsed = new Set()">{{ t('content-pages::pages.menu_expand_all') }}</Button>
+                                    <Button size="sm" @click="collapseAll">{{ t('content-pages::pages.menu_collapse_all') }}</Button>
                                 </template>
                             </div>
                             <p class="m-0 px-3.5 py-2 border-b border-line text-[11.5px] text-ink-500">
-                                {{ t('cms::cms.menu_tree_help', { max: maxDepth }) }}
+                                {{ t('content-pages::pages.menu_tree_help', { max: maxDepth }) }}
                             </p>
 
                             <MenuTree
@@ -374,8 +374,8 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeavi
                                 @toggle-edit="expanded = toggleIn(expanded, $event)"
                                 @update-node="onUpdate"
                             />
-                            <PageEmpty v-else :title="t('cms::cms.menu_tree_empty')">
-                                {{ t('cms::cms.menu_tree_empty_description') }}
+                            <PageEmpty v-else :title="t('content-pages::pages.menu_tree_empty')">
+                                {{ t('content-pages::pages.menu_tree_empty_description') }}
                             </PageEmpty>
                         </div>
                     </div>
@@ -387,12 +387,12 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeavi
 
         <ConfirmDialog
             v-model:open="confirmingDelete"
-            :title="t('cms::cms.confirm_delete_menu_title')"
-            :confirm-label="t('cms::cms.action_delete')"
+            :title="t('content-pages::pages.confirm_delete_menu_title')"
+            :confirm-label="t('content-pages::pages.action_delete')"
             tone="danger"
             @confirm="destroy"
         >
-            {{ t('cms::cms.confirm_delete_menu') }}
+            {{ t('content-pages::pages.confirm_delete_menu') }}
         </ConfirmDialog>
     </div>
 </template>

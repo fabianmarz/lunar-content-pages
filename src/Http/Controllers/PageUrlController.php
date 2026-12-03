@@ -41,7 +41,7 @@ class PageUrlController
         $defaultLanguageId = Language::query()->where('code', Languages::defaultCode())->value('id');
 
         if ($url->language_id === $defaultLanguageId && $page->urls()->where('language_id', $defaultLanguageId)->count() === 1) {
-            return back()->with('error', __('cms::cms.slug_default_language_required'));
+            return back()->with('error', __('content-pages::pages.slug_default_language_required'));
         }
 
         $deletesUrl->execute($url);

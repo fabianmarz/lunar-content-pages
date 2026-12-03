@@ -7,7 +7,7 @@ use LunarContentPages\Tables\Actions\DeleteMenuAction;
 use LunarContentPages\Tables\Actions\EditMenuAction;
 
 /**
- * Registered for the `cms.menus.index` table id by ContentPagesSection::tableExtensions().
+ * Registered for the `content.menus.index` table id by ContentPagesSection::tableExtensions().
  */
 class MenusTableExtension extends TableExtension
 {

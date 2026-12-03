@@ -25,7 +25,7 @@ return new class extends Migration
         // reads spatie permission rows — the row must exist or the handle
         // denies for everyone.
         Permission::firstOrCreate([
-            'name' => 'cms:manage-pages',
+            'name' => 'content:manage-pages',
             'guard_name' => config('lunar.staff.guard', 'staff'),
         ]);
     }
@@ -37,6 +37,6 @@ return new class extends Migration
     {
         Schema::dropIfExists('pages');
 
-        Permission::where('name', 'cms:manage-pages')->delete();
+        Permission::where('name', 'content:manage-pages')->delete();
     }
 };

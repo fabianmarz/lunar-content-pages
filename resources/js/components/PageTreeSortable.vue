@@ -38,13 +38,13 @@ let originalNext: Element | null = null;
 let deniedList: HTMLElement | undefined;
 
 const clearDenied = (): void => {
-    deniedList?.classList.remove('cms-tree-denied');
+    deniedList?.classList.remove('content-pages-tree-denied');
     deniedList = undefined;
 };
 
 onMounted(() => {
     sortable = new Sortable(listEl.value!, {
-        group: 'cms-page-tree',
+        group: 'content-pages-page-tree',
         handle: '.page-drag-handle',
         animation: 150,
         ghostClass: 'opacity-40',
@@ -73,7 +73,7 @@ onMounted(() => {
             }
 
             if (!allowed) {
-                target.classList.add('cms-tree-denied');
+                target.classList.add('content-pages-tree-denied');
                 deniedList = target;
             }
 
@@ -112,12 +112,12 @@ onBeforeUnmount(() => sortable?.destroy());
 </script>
 
 <template>
-    <div ref="listEl" role="list" :data-parent-id="parentId ?? ''" :data-depth="depth" :class="parentId === null ? '' : 'cms-tree-nested'">
+    <div ref="listEl" role="list" :data-parent-id="parentId ?? ''" :data-depth="depth" :class="parentId === null ? '' : 'content-pages-tree-nested'">
         <div v-for="node in nodes" :key="node.id" role="listitem" :data-id="node.id" :data-subtree-height="node.subtree_height ?? 0" class="page-tree-item">
             <div class="flex items-center gap-2 px-3 py-2 border-b border-line bg-surface min-w-0">
                 <span
                     class="page-drag-handle cursor-grab active:cursor-grabbing text-ink-400 hover:text-ink-700"
-                    :title="t('cms::cms.reorder_drag_handle', { title: node.title })"
+                    :title="t('content-pages::pages.reorder_drag_handle', { title: node.title })"
                 >
                     <Icon name="grip" cls="sm" aria-hidden="true" />
                 </span>

@@ -16,7 +16,7 @@ class EditPageAction extends TableAction
 
     public function label(): string
     {
-        return __('cms::cms.action_edit');
+        return __('content-pages::pages.action_edit');
     }
 
     public function position(): Position
@@ -49,6 +49,6 @@ class EditPageAction extends TableAction
      */
     public function url(mixed $record = null): ?string
     {
-        return route('panel.cms.pages.edit', $record);
+        return route('panel.content.pages.edit', $record);
     }
 }

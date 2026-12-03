@@ -16,7 +16,7 @@ class DeletePageAction extends TableAction
 
     public function label(): string
     {
-        return __('cms::cms.action_delete');
+        return __('content-pages::pages.action_delete');
     }
 
     public function position(): Position
@@ -41,7 +41,7 @@ class DeletePageAction extends TableAction
 
     public function confirmationMessage(): ?string
     {
-        return __('cms::cms.confirm_delete_page');
+        return __('content-pages::pages.confirm_delete_page');
     }
 
     /**
@@ -49,6 +49,6 @@ class DeletePageAction extends TableAction
      */
     public function url(mixed $record = null): ?string
     {
-        return route('panel.cms.pages.destroy', $record);
+        return route('panel.content.pages.destroy', $record);
     }
 }

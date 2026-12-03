@@ -62,7 +62,7 @@ const confirm = (): void => {
     <!-- Inline row so it can replace the filters in the same toolbar slot, keeping
          the table in place rather than pushing it down with an extra bar. -->
     <div v-if="selected.length" class="flex flex-wrap items-center gap-2 w-full">
-        <span class="text-xs text-ink-700 pl-1 pr-1.5 whitespace-nowrap">{{ t('cms::cms.bulk_selected', { count: selected.length }) }}</span>
+        <span class="text-xs text-ink-700 pl-1 pr-1.5 whitespace-nowrap">{{ t('content-pages::pages.bulk_selected', { count: selected.length }) }}</span>
 
         <span class="w-px h-5 bg-line" />
 

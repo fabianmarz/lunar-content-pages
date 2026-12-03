@@ -122,11 +122,11 @@ const addLink = (): void => {
 
 <template>
     <div class="min-w-0 rounded-xl border border-line bg-surface px-4" @keydown.enter="keepEnterOutOfTheForm">
-        <Section :title="t('cms::cms.menu_add_pages')">
-            <TextInput v-model="search" clearable :placeholder="t('cms::cms.menu_search_pages')" :aria-label="t('cms::cms.menu_search_pages')">
+        <Section :title="t('content-pages::pages.menu_add_pages')">
+            <TextInput v-model="search" clearable :placeholder="t('content-pages::pages.menu_search_pages')" :aria-label="t('content-pages::pages.menu_search_pages')">
                 <template #prefix><Icon name="search" cls="sm" /></template>
             </TextInput>
-            <div class="cms-menu-pages mt-2 border border-line rounded-lg" role="group" :aria-label="t('cms::cms.menu_add_pages')">
+            <div class="content-pages-menu-pages mt-2 border border-line rounded-lg" role="group" :aria-label="t('content-pages::pages.menu_add_pages')">
                 <label
                     v-for="page in visiblePages"
                     :key="page.id"
@@ -142,19 +142,19 @@ const addLink = (): void => {
                         <span class="block truncate text-[12.5px] text-ink-900">{{ pageTitle(page) }}</span>
                         <span class="block truncate font-mono text-[11px] text-ink-500">{{ pagePath(page) }}</span>
                     </span>
-                    <StatusBadge v-if="page.status === 'draft'" tone="warn" dot>{{ t('cms::cms.status_draft') }}</StatusBadge>
+                    <StatusBadge v-if="page.status === 'draft'" tone="warn" dot>{{ t('content-pages::pages.status_draft') }}</StatusBadge>
                 </label>
-                <p v-if="visiblePages.length === 0" class="px-3 py-3 text-[12px] text-ink-500">{{ t('cms::cms.menu_no_pages_match') }}</p>
+                <p v-if="visiblePages.length === 0" class="px-3 py-3 text-[12px] text-ink-500">{{ t('content-pages::pages.menu_no_pages_match') }}</p>
             </div>
             <div class="mt-3">
                 <Button size="sm" icon="plus" :disabled="selectedPages.length === 0" @click="addPages">
-                    {{ t('cms::cms.menu_add_selected') }}<template v-if="selectedPages.length"> ({{ selectedPages.length }})</template>
+                    {{ t('content-pages::pages.menu_add_selected') }}<template v-if="selectedPages.length"> ({{ selectedPages.length }})</template>
                 </Button>
             </div>
         </Section>
 
-        <Section :title="t('cms::cms.menu_add_catalog')">
-            <Button size="sm" icon="box" @click="pickerOpen = true">{{ t('cms::cms.menu_choose_targets') }}</Button>
+        <Section :title="t('content-pages::pages.menu_add_catalog')">
+            <Button size="sm" icon="box" @click="pickerOpen = true">{{ t('content-pages::pages.menu_choose_targets') }}</Button>
             <TargetPickerDialog
                 v-model:open="pickerOpen"
                 :search-url="targetSearchUrl"
@@ -164,22 +164,22 @@ const addLink = (): void => {
             />
         </Section>
 
-        <Section :title="t('cms::cms.menu_add_link')">
+        <Section :title="t('content-pages::pages.menu_add_link')">
             <div class="space-y-4">
                 <div>
-                    <FieldLabel>{{ t('cms::cms.menu_link_label') }}</FieldLabel>
+                    <FieldLabel>{{ t('content-pages::pages.menu_link_label') }}</FieldLabel>
                     <TranslatedField v-model="linkLabel" :languages="languages" />
                 </div>
                 <div>
-                    <FieldLabel>{{ t('cms::cms.menu_link_url') }}</FieldLabel>
+                    <FieldLabel>{{ t('content-pages::pages.menu_link_url') }}</FieldLabel>
                     <TranslatedField v-model="linkUrl" :languages="languages" placeholder="/path, https://, mailto:" :invalid="linkUrlInvalid" />
-                    <p v-if="linkUrlInvalid" class="mt-1 text-[11px] text-danger">{{ t('cms::cms.menu_link_url_unsafe') }}</p>
+                    <p v-if="linkUrlInvalid" class="mt-1 text-[11px] text-danger">{{ t('content-pages::pages.menu_link_url_unsafe') }}</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <Toggle :on="linkNewTab" :aria-label="t('cms::cms.menu_open_new_tab')" @toggle="linkNewTab = !linkNewTab" />
-                    <span class="text-[12.5px] text-ink-700">{{ t('cms::cms.menu_open_new_tab') }}</span>
+                    <Toggle :on="linkNewTab" :aria-label="t('content-pages::pages.menu_open_new_tab')" @toggle="linkNewTab = !linkNewTab" />
+                    <span class="text-[12.5px] text-ink-700">{{ t('content-pages::pages.menu_open_new_tab') }}</span>
                 </div>
-                <Button size="sm" icon="plus" :disabled="!canAddLink" @click="addLink">{{ t('cms::cms.menu_add_link_button') }}</Button>
+                <Button size="sm" icon="plus" :disabled="!canAddLink" @click="addLink">{{ t('content-pages::pages.menu_add_link_button') }}</Button>
             </div>
         </Section>
     </div>
