@@ -8,8 +8,10 @@ types need zero JavaScript.
 
 The package covers the admin side only. Rendering pages on a storefront is up
 to your application (`Page::blocksFor()` and `Rendering\PageRenderer` give you
-the data). Media library and forms are separate add-ons; this package works
-without them.
+the data) — see [docs/consuming-the-api.md](docs/consuming-the-api.md) for the
+read API: finding pages by localized path, render data shapes, menu trees and
+exposing them as JSON. Media library and forms are separate add-ons; this
+package works without them.
 
 Compatibility: Lunar `2.0.0-beta.2` (`lunarphp/core` and `lunarphp/panel`
 `^2.0.0-beta.2`), PHP 8.3+.
