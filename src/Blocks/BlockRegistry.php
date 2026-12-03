@@ -43,6 +43,7 @@ class BlockRegistry
     {
         return [
             'rich_text' => RichTextBlock::class,
+            'hero' => HeroBlock::class,
             'image' => ImageBlock::class,
             'cta' => CtaBlock::class,
             'gallery' => GalleryBlock::class,

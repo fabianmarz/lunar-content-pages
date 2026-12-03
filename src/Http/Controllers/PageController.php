@@ -14,7 +14,6 @@ use Lunar\Panel\Facades\Panel;
 use Lunar\Panel\Tables\Support\ColumnType;
 use LunarContentPages\Blocks\BlockRegistry;
 use LunarContentPages\Exceptions\PageHasChildren;
-use LunarContentPages\Hero;
 use LunarContentPages\Http\Requests\PageMoveRequest;
 use LunarContentPages\Http\Requests\PageRequest;
 use LunarContentPages\Models\Page;
@@ -257,11 +256,12 @@ class PageController
             'initialParentId' => $parentId > 0 && Page::query()->whereKey($parentId)->exists() ? $parentId : null,
             'media' => [],
             'blockTypes' => BlockRegistry::schema(),
-            'heroSchema' => Hero::schema(),
             'languages' => Languages::all(),
             'urls' => [
                 'store' => route('panel.content.pages.store'),
                 'index' => route('panel.content.pages.index'),
+                'mediaPicker' => Route::has('panel.media.picker') ? route('panel.media.picker') : null,
+                'mediaLibraryUpload' => Route::has('panel.media.store') ? route('panel.media.store') : null,
             ],
         ]);
     }
@@ -294,12 +294,10 @@ class PageController
                 'status' => $page->status->value,
                 'published_at' => $page->published_at?->format('Y-m-d\TH:i'),
                 'blocks' => $page->blocks ?: (object) [],
-                'hero' => $page->hero ?: (object) [],
             ],
             'pageUrls' => $this->pageUrls($page),
             'parentOptions' => $this->parentOptions($page),
             'blockTypes' => BlockRegistry::schema(),
-            'heroSchema' => Hero::schema(),
             'languages' => Languages::all(),
             // Preview URLs for the page's own images plus any library file its
             // image blocks reference — the editor only needs ids and display URLs.
@@ -350,7 +348,7 @@ class PageController
      */
     private function parentOptions(?Page $edited = null): array
     {
-        // Only the columns the select needs: blocks and hero of every page would be loaded otherwise.
+        // Only the columns the select needs: block payloads of every page would be loaded otherwise.
         $pages = Page::query()
             ->select(['id', 'parent_id', 'title', 'paths', '_lft'])
             ->orderBy('_lft')

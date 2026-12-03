@@ -17,7 +17,6 @@ use Lunar\Nestedset\NodeTrait;
 use LunarContentPages\Blocks\BlockRegistry;
 use LunarContentPages\Contracts\StorefrontUrlResolver;
 use LunarContentPages\Exceptions\PageHasChildren;
-use LunarContentPages\Hero;
 use LunarContentPages\PageStatus;
 use LunarContentPages\Support\Languages;
 use LunarContentPages\Support\PageSlugSync;
@@ -48,7 +47,6 @@ class Page extends Model implements SpatieHasMedia
         'status',
         'published_at',
         'blocks',
-        'hero',
     ];
 
     /** @return array<string, string> */
@@ -61,7 +59,6 @@ class Page extends Model implements SpatieHasMedia
             'slug' => 'array',
             'paths' => 'array',
             'blocks' => 'array',
-            'hero' => 'array',
         ];
     }
 
@@ -396,19 +393,7 @@ class Page extends Model implements SpatieHasMedia
     }
 
     /**
-     * @return array<string, mixed>
-     */
-    public function heroFor(?string $locale = null): array
-    {
-        $hero = $this->hero ?? [];
-
-        return $hero[$locale ?? app()->getLocale()]
-            ?? $hero[Languages::defaultCode()]
-            ?? [];
-    }
-
-    /**
-     * Ids of every media file referenced from this page's blocks and hero (all languages).
+     * Ids of every media file referenced from this page's blocks (all languages).
      *
      * @return array<int, int>
      */
@@ -420,10 +405,6 @@ class Page extends Model implements SpatieHasMedia
             foreach ($blocks as $block) {
                 array_push($ids, ...BlockRegistry::mediaIds($block['type'] ?? '', $block['data'] ?? []));
             }
-        }
-
-        foreach ($this->hero ?? [] as $hero) {
-            array_push($ids, ...Hero::mediaIds((array) $hero));
         }
 
         return array_values(array_unique(array_map('intval', $ids)));

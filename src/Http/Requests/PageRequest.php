@@ -10,7 +10,6 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 use LunarContentPages\Blocks\BlockRegistry;
 use LunarContentPages\ContentPagesSection;
-use LunarContentPages\Hero;
 use LunarContentPages\Models\Page;
 use LunarContentPages\PageStatus;
 use LunarContentPages\Support\Languages;
@@ -80,9 +79,6 @@ class PageRequest extends FormRequest
             'blocks.*.*.type' => ['required', 'string', Rule::in(array_keys(BlockRegistry::types()))],
             'blocks.*.*.enabled' => ['required', 'boolean'],
             'blocks.*.*.data' => ['required', 'array'],
-            'hero' => ['sometimes', 'array:'.implode(',', Languages::codes())],
-            'hero.*' => ['array'],
-            ...$this->heroRules(),
             ...$this->blockDataRules(),
         ];
     }
@@ -137,24 +133,6 @@ class PageRequest extends FormRequest
                 }
             },
         ];
-    }
-
-    /**
-     * Expand `hero.CODE.*` rules for every submitted language.
-     *
-     * @return array<string, array<int, mixed>>
-     */
-    private function heroRules(): array
-    {
-        $rules = [];
-
-        foreach (array_keys((array) $this->input('hero', [])) as $code) {
-            foreach (Hero::rules() as $field => $fieldRules) {
-                $rules["hero.{$code}.{$field}"] = $fieldRules;
-            }
-        }
-
-        return $rules;
     }
 
     /**

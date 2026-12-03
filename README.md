@@ -53,7 +53,8 @@ no npm step.
   pages expose no storefront link and menu items that point at pages or catalog records resolve to no URL (custom link items still work).
 - **Custom blocks.** Register from any service provider's `boot()`:
   `BlockRegistry::register('partner', PartnerBlock::class)`. Built in:
-  rich text, image, call to action, gallery.
+  rich text, hero, image, call to action, gallery. Every block is optional and
+  editor-ordered; the package imposes no fixed page structure.
 - **Media (optional).** Image fields use Lunar core's media handling. When the
   media library add-on is installed, its picker is offered in the editor.
 - **Forms (optional).** The forms add-on registers its own block type on the

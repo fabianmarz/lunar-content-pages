@@ -60,22 +60,20 @@ $data = (new PageRenderer)->render($page, $locale);
 ```php
 [
     'title' => 'Composite materials',      // requested locale, else default language
-    'hero' => [
-        'variant' => 'FullWidth',
-        'image' => [/* media file array or null */],
-        'headline' => 'We build composites',
-        'lead' => '<p>Since 1998…</p>',    // HTML from the rich text editor
-        'page_image' => [/* media file array or null */],
-    ],
     'blocks' => [
+        ['id' => '…', 'type' => 'hero', 'data' => [/* … */]],
         ['id' => '…', 'type' => 'rich_text', 'data' => [/* … */]],
         ['id' => '…', 'type' => 'image', 'data' => [/* … */]],
     ],
 ]
 ```
 
-Media references render as a file array wherever they appear — hero fields,
-block fields, repeater rows:
+Blocks render in exactly the order the editor chose. The package imposes no
+fixed page structure: a hero is an ordinary optional block, not a required
+first block, and a page may contain zero, one, or several hero blocks.
+
+Media references render as a file array wherever they appear — block fields
+and repeater rows:
 
 ```php
 [
@@ -91,6 +89,18 @@ block fields, repeater rows:
 
 `data` keys come from each block type's field schema; custom types registered
 through `BlockRegistry` render with the same rules. The built-in types:
+
+**`hero`**
+
+```php
+[
+    'variant' => 'FullWidth',               // or ImageLeft
+    'image' => [/* file array or null */],
+    'headline' => 'We build composites',
+    'lead' => '<p>Since 1998…</p>',         // HTML from the rich text editor
+    'page_image' => [/* file array or null */],
+]
+```
 
 **`rich_text`**
 
@@ -149,7 +159,6 @@ sitemap — the model exposes the same data unresolved:
 | Method | Returns |
 | --- | --- |
 | `blocksFor(?string $locale)` | Block list `[{id, type, enabled, data}]` with locale fallback; media still ids, disabled blocks included |
-| `heroFor(?string $locale)` | Hero map for the locale, falling back to the default language |
 | `path(?string $locale)` | Canonical public path, e.g. `leistungen/verbund`; `""` for home |
 | `url(?string $locale)` | Absolute storefront URL, or `null` for drafts and when no `StorefrontUrlResolver` is bound |
 | `translate('title', $locale)` | Title in one language with default fallback |

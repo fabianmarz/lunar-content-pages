@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, provide, ref, toRaw, watch } from 'vue';
+import { computed, provide, ref, toRaw } from 'vue';
 import { router, useForm } from '@inertiajs/vue3';
 import {
     Breadcrumbs,
@@ -17,7 +17,6 @@ import {
     type BreadcrumbItem,
 } from '@lunarphp/panel';
 import BlockEditor from '../components/BlockEditor.vue';
-import BlockFields from '../components/BlockFields.vue';
 import Section from '../components/Section.vue';
 import TranslatedField from '../components/TranslatedField.vue';
 import UrlSlugs, { type UrlRow } from '../components/UrlSlugs.vue';
@@ -48,7 +47,6 @@ interface PageForm {
     status: 'draft' | 'published';
     published_at: string | null;
     blocks: Record<string, Block[]>;
-    hero?: Record<string, Record<string, unknown>>;
 }
 
 const props = defineProps<{
@@ -66,7 +64,6 @@ const props = defineProps<{
             defaults: Record<string, unknown>;
         }
     >;
-    heroSchema: { fields: { key: string; type: string; label: string; required?: boolean; cols?: number }[]; defaults: Record<string, unknown> };
     languages: LanguageOption[];
     pageUrls?: UrlRow[];
     urls: {
@@ -91,34 +88,11 @@ const form = useForm({
     status: props.page?.status ?? 'draft',
     published_at: props.page?.published_at ?? '',
     blocks: props.page?.blocks ?? {},
-    hero: props.page?.hero ?? {},
 });
 
 // The content has its own language switch: every language keeps a separate
 // block list, so translations can differ in structure, not just text.
 const contentLocale = ref(props.languages.find((language) => language.default)?.code ?? props.languages[0]?.code ?? 'en');
-
-// Every language owns a hero; make sure the one being edited exists so the
-// field renderer has an object to write into.
-watch(
-    contentLocale,
-    (locale) => {
-        if (!form.hero[locale]) {
-            form.hero = { ...form.hero, [locale]: structuredClone(props.heroSchema.defaults) };
-        }
-    },
-    { immediate: true },
-);
-
-const heroErrors = computed<Record<string, string>>(() => {
-    const prefix = `hero.${contentLocale.value}.`;
-
-    return Object.fromEntries(
-        Object.entries(form.errors)
-            .filter(([key]) => key.startsWith(prefix))
-            .map(([key, value]) => [key.slice(prefix.length), value as string]),
-    );
-});
 
 provide('contentMedia', {
     media: props.media,
@@ -374,10 +348,6 @@ const destroy = (): void => {
                                     </option>
                                 </select>
                             </template>
-                            <div class="mb-4 rounded-xl border border-line bg-surface p-3" data-testid="hero-editor">
-                                <p class="mb-2 text-[12.5px] font-medium text-ink-900">Hero</p>
-                                <BlockFields :key="'hero-' + contentLocale" :fields="heroSchema.fields" :data="form.hero[contentLocale] ?? {}" :errors="heroErrors" />
-                            </div>
                             <BlockEditor :key="contentLocale" v-model="blocks" :block-types="blockTypes"
                                 :locale="contentLocale" :errors="form.errors" :media="media"
                                 :media-upload-url="urls.media"

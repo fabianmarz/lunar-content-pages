@@ -6,7 +6,6 @@ use Illuminate\Support\Collection;
 use LunarContentPages\Blocks\BlockRegistry;
 use LunarContentPages\Fields\Field;
 use LunarContentPages\Fields\Repeater;
-use LunarContentPages\Hero;
 use LunarContentPages\Models\Page;
 use LunarContentPages\Support\Languages;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -19,18 +18,17 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 class PageRenderer
 {
     /**
-     * @return array{title: string|null, hero: array<string, mixed>, blocks: array<int, array{id: string, type: string, data: array<string, mixed>}>}
+     * @return array{title: string|null, blocks: array<int, array{id: string, type: string, data: array<string, mixed>}>}
      */
     public function render(Page $page, ?string $locale = null): array
     {
         $locale ??= app()->getLocale();
-        $hero = $page->heroFor($locale);
         $blocks = array_values(array_filter(
             $page->blocksFor($locale),
             fn (array $block) => ($block['enabled'] ?? true) && BlockRegistry::has($block['type'] ?? ''),
         ));
 
-        $mediaIds = Hero::mediaIds($hero);
+        $mediaIds = [];
 
         foreach ($blocks as $block) {
             array_push($mediaIds, ...BlockRegistry::mediaIds($block['type'], $block['data'] ?? []));
@@ -40,7 +38,6 @@ class PageRenderer
 
         return [
             'title' => $this->title($page, $locale),
-            'hero' => $this->resolve($hero + Hero::defaults(), Hero::fields(), $media),
             'blocks' => array_map(function (array $block) use ($media) {
                 $fields = (new (BlockRegistry::types()[$block['type']]))->fields();
 
