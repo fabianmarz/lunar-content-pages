@@ -60,11 +60,6 @@ abstract class Block
     }
 
     /**
-     * Initial `data` for a freshly inserted block.
-     *
-     * @return array<string, mixed>
-     */
-    /**
      * Ids of media referenced by this block's data, across all media fields (also inside repeaters).
      *
      * @param  array<string, mixed>  $data
@@ -81,6 +76,11 @@ abstract class Block
         return $ids;
     }
 
+    /**
+     * Initial `data` for a freshly inserted block.
+     *
+     * @return array<string, mixed>
+     */
     public function defaults(): array
     {
         return collect($this->fields())

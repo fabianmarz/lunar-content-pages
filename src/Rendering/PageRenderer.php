@@ -93,6 +93,10 @@ class PageRenderer
                     fn ($row) => $this->resolve((array) $row, $field->subFields(), $media),
                     (array) $value,
                 );
+            } elseif ($value === null) {
+                // Empty inputs reach storage as null (Laravel converts empty strings), so a field
+                // saved blank renders with the same value a fresh block starts with.
+                $data[$field->key()] = $field->defaultValue();
             }
         }
 
