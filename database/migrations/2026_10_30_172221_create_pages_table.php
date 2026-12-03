@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Lunar\Nestedset\NestedSet;
 use Spatie\Permission\Models\Permission;
 
 return new class extends Migration
@@ -14,11 +15,17 @@ return new class extends Migration
     {
         Schema::create('pages', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
-            $table->string('slug')->unique();
+            $table->foreignId('parent_id')->nullable()->constrained('pages')->nullOnDelete();
+            $table->json('title')->nullable();
+            $table->json('slug')->nullable();
+            $table->json('paths')->nullable();
             $table->string('status')->default('draft');
             $table->timestamp('published_at')->nullable();
+            $table->json('blocks')->nullable();
+            $table->unsignedInteger(NestedSet::LFT)->default(0);
+            $table->unsignedInteger(NestedSet::RGT)->default(0);
             $table->timestamps();
+            $table->index(NestedSet::getDefaultColumns());
         });
 
         // The panel's gate only grants handles present in the manifest, which
