@@ -1,9 +1,9 @@
 <?php
 
-namespace LunarCms\Blocks;
+namespace LunarContentPages\Blocks;
 
 use Illuminate\Contracts\Validation\ValidationRule;
-use LunarCms\Fields\Field;
+use LunarContentPages\Fields\Field;
 
 /**
  * One block type editors can place on a page. Two kinds exist:
@@ -55,7 +55,7 @@ abstract class Block
     public function rules(): array
     {
         return collect($this->fields())
-            ->mapWithKeys(fn (Field $field) => [$field->key() => $field->validationRules()])
+            ->flatMap(fn (Field $field) => $field->ruleSet())
             ->all();
     }
 
@@ -64,6 +64,23 @@ abstract class Block
      *
      * @return array<string, mixed>
      */
+    /**
+     * Ids of media referenced by this block's data, across all media fields (also inside repeaters).
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<int, int>
+     */
+    public function mediaIds(array $data): array
+    {
+        $ids = [];
+
+        foreach ($this->fields() as $field) {
+            array_push($ids, ...$field->mediaIds($data[$field->key()] ?? null));
+        }
+
+        return $ids;
+    }
+
     public function defaults(): array
     {
         return collect($this->fields())

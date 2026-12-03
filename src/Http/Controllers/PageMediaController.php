@@ -1,11 +1,11 @@
 <?php
 
-namespace LunarCms\Http\Controllers;
+namespace LunarContentPages\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Lunar\Core\Contracts\Actions\Media\AddsMedia;
-use LunarCms\Http\Requests\PageMediaStoreRequest;
-use LunarCms\Models\Page;
+use LunarContentPages\Http\Requests\PageMediaStoreRequest;
+use LunarContentPages\Models\Page;
 
 class PageMediaController
 {

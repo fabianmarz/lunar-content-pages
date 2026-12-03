@@ -1,9 +1,10 @@
 <?php
 
-namespace LunarCms\Http\Requests;
+namespace LunarContentPages\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use LunarContentPages\ContentPagesSection;
 
 class PageMediaStoreRequest extends FormRequest
 {
@@ -12,7 +13,7 @@ class PageMediaStoreRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()?->can('cms:manage-pages') ?? false;
+        return $this->user()?->can(ContentPagesSection::PERMISSION) ?? false;
     }
 
     /**

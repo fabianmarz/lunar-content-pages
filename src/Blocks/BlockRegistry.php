@@ -1,6 +1,6 @@
 <?php
 
-namespace LunarCms\Blocks;
+namespace LunarContentPages\Blocks;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 
@@ -45,6 +45,7 @@ class BlockRegistry
             'rich_text' => RichTextBlock::class,
             'image' => ImageBlock::class,
             'cta' => CtaBlock::class,
+            'gallery' => GalleryBlock::class,
             ...self::$registered,
         ];
     }
@@ -72,6 +73,17 @@ class BlockRegistry
     public static function defaults(string $type): array
     {
         return self::block($type)?->defaults() ?? [];
+    }
+
+    /**
+     * Ids of media referenced by a block's data, whatever the block type stores them in.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<int, int>
+     */
+    public static function mediaIds(string $type, array $data): array
+    {
+        return self::block($type)?->mediaIds($data) ?? [];
     }
 
     /**

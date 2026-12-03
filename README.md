@@ -1,9 +1,18 @@
-# Lunar CMS add-on
+# Lunar content pages
 
-Page builder for the Lunar admin panel: pages with per-locale title/slug and a
-block-based content editor. Blocks are **schema-driven** — a PHP declaration
-produces the insert-menu entry, the rendered inputs, the defaults and the
-validation rules. Most new block types need zero JavaScript.
+Block-based content pages for the [Lunar](https://lunarphp.com) 2 admin panel:
+translatable, nestable pages with publish workflow, navigation menus and a
+schema-driven block editor. A PHP declaration produces the insert-menu entry,
+the rendered inputs, the defaults and the validation rules, so most new block
+types need zero JavaScript.
+
+The package covers the admin side only. Rendering pages on a storefront is up
+to your application (`Page::blocksFor()` and `Rendering\PageRenderer` give you
+the data). Media library and forms are separate add-ons; this package works
+without them.
+
+Compatibility: Lunar `2.0.0-beta.2` (`lunarphp/core` and `lunarphp/panel`
+`^2.0.0-beta.2`), PHP 8.3+.
 
 ## Screenshots
 
@@ -13,42 +22,65 @@ validation rules. Most new block types need zero JavaScript.
 
 ## Installation
 
-Requires PHP 8.3+ and `lunarphp/panel` 2.x — this is an add-on for the Lunar 2
-admin panel, not a standalone app.
-
-The package isn't on Packagist yet, so point composer at the repo first:
+This is an add-on for the Lunar 2 admin panel, not a standalone app. The
+package isn't on Packagist yet, so point composer at the repository first:
 
 ```json
 "repositories": [
-    { "type": "vcs", "url": "https://github.com/fabianmarz/lunar-cms" }
+    { "type": "vcs", "url": "https://github.com/fabianmarz/lunar-content-pages" }
 ]
 ```
 
 ```bash
-composer require lunar-2-test/cms
-php artisan migrate           # creates the pages table
+composer require fabianmarz/lunar-content-pages:dev-main
+php artisan migrate           # pages, menus and navigation items
 php artisan lunar:panel:link  # symlinks the compiled bundle into public/vendor/lunar-panel/cms
 ```
 
-`CmsServiceProvider` is auto-discovered — it registers the panel section,
-routes under `/panel/cms`, translations and migrations. Nothing else to wire:
-the CMS appears under **Content → Pages** in the panel nav, and the frontend
-bundle ships prebuilt (no npm step for consumers).
+`ContentPagesServiceProvider` is auto-discovered. It registers the panel
+section, routes under `/panel/cms`, translations (`cms::cms.*`) and migrations.
+Pages and Menus appear under **Content** in the panel navigation, gated by the
+`cms:manage-pages` permission (seeded for the staff guard by the migration).
+The frontend bundle ships prebuilt, so consumers need no npm step.
+
+The internal identifiers (`cms` route prefix, translation namespace, permission,
+panel asset key) are kept from the package's earlier name so existing installs
+and permission assignments keep working.
+
+### Upgrading from `lunar-cms`
+
+The namespace changed from `LunarCms` to `LunarContentPages`. Update imports and
+the composer requirement; the included migration repoints existing url and media
+rows from the old page class name.
+
+## Integration points
+
+- **Storefront URLs (optional).** Bind `LunarContentPages\Contracts\StorefrontUrlResolver`
+  to turn page paths and catalog models into public URLs. Without a binding,
+  pages expose no storefront link and menu items that point at pages or catalog records resolve to no URL (custom link items still work).
+- **Custom blocks.** Register from any service provider's `boot()`:
+  `BlockRegistry::register('partner', PartnerBlock::class)`. Built in:
+  rich text, image, call to action, gallery.
+- **Media (optional).** Image fields use Lunar core's media handling. When the
+  media library add-on is installed, its picker is offered in the editor.
+- **Forms (optional).** The forms add-on registers its own block type on the
+  registry. This package has no dependency on it.
 
 ## Development
 
-Inside the monorepo-style app this package is developed in, it is wired via a
-`path` composer repository (`packages/cms`, namespace `LunarCms\`):
+Inside the app this package is developed in, it is wired via a `path` composer
+repository (`packages/content-pages`, namespace `LunarContentPages\`):
 
 ```bash
-cd packages/cms
-npm install        # once — deps externalize against panel globals
+cd packages/content-pages
+npm install        # once, deps externalize against panel globals
 npm run build      # produces build/ (committed, linked via lunar:panel:link)
 npm run dev        # vite build --watch while editing JS
 ```
 
 PHP formatting after changes: `vendor/bin/pint --dirty --format agent` from the
-app root. Tests: `php artisan test --filter=Cms`.
+app root. The feature tests live in the host application (`tests/Feature/Cms*`)
+because they need a full Lunar panel; run them with `php artisan test --filter=Cms`.
 
 ## Architecture
 
@@ -72,16 +104,35 @@ its field class. Stored data shape is `{id, type, enabled, data}` per block,
 nested under `pages.blocks` per locale. No data migration is needed when
 adding a type.
 
+## Pages index
+
+The index is a server-driven Lunar table with the id `cms.pages.index`. Other
+add-ons can extend it (columns, filters, row and bulk actions) with a Panel
+table extension registered for that id.
+
+- **Bulk actions** post the selected ids to `panel.cms.pages.bulk.publish`,
+  `panel.cms.pages.bulk.unpublish` and `panel.cms.pages.bulk.destroy`. They are
+  registered before the `pages/{page}` routes on purpose. A batch never aborts:
+  pages that cannot be processed (for example a delete blocked by images used on
+  other pages) are skipped and named in the result message.
+- **View page** needs a `LunarContentPages\Contracts\StorefrontUrlResolver` binding in
+  the host app (`url(string $path, ?string $locale): string`). Without a binding
+  the action stays hidden. It is also hidden for drafts, which would 404.
+- **Compiled bundle**: `build/` is committed. After changing any Vue file run
+  `npm run build` in `packages/content-pages` and commit the result.
+  `CmsBulkActionsToolbar.vue` is a copy of Lunar's toolbar, which the panel does
+  not export yet.
+
 ## Adding a block (pure PHP)
 
 Create a `Block` subclass in `src/Blocks/` and register it:
 
 ```php
-namespace LunarCms\Blocks;
+namespace LunarContentPages\Blocks;
 
-use LunarCms\Fields\Select;
-use LunarCms\Fields\Text;
-use LunarCms\Fields\Textarea;
+use LunarContentPages\Fields\Select;
+use LunarContentPages\Fields\Text;
+use LunarContentPages\Fields\Textarea;
 
 class QuoteBlock extends Block
 {
@@ -117,7 +168,7 @@ class QuoteBlock extends Block
 ```
 
 ```php
-// CmsServiceProvider::boot(), or any provider in another package
+// ContentPagesServiceProvider::boot(), or any provider in another package
 BlockRegistry::register('quote', QuoteBlock::class);
 ```
 
@@ -262,6 +313,47 @@ registerFieldType('color', ColorField);
 
 `BlockField` lives in `components/fields/types.ts`; `fieldString()` there is
 the shared `unknown → string` coercion for text-like inputs.
+
+## Page URL slugs
+
+A page's slugs are Lunar `urls` rows (`element` = the page), the same data the
+product URL slugs card edits. The edit page shows that card
+(`components/UrlSlugs.vue`, a copy of the panel's markup because the panel does
+not export its own) wired to `PageUrlController`, which writes through Lunar's
+`CreatesUrl` / `UpdatesUrl` / `DeletesUrl` actions. Rows save at once, outside
+the page's Save button.
+
+- The page's `slug` map and `paths` are caches of those rows. `PageSlugSync`
+  keeps them in step: url events refresh the cache, and assigning `slug`
+  directly (create form, importers, tests) rewrites the rows.
+- A page can carry several slugs per language like catalog records: the default
+  row is canonical and the rest are aliases. The default language's last slug
+  cannot be removed. Slugs — including aliases — stay unique among siblings of
+  the same parent (`PagePlacement`), not globally per language as for products.
+- Saving the editor without a `slug` key leaves the rows alone. A parent change
+  is still checked against the stored slugs.
+
+## Storefront links on catalog pages
+
+Product, brand and collection edit pages get a **View page** header button
+(opens the default-language storefront URL in the same tab through
+`panel.cms.storefront.view`). It is gated by the catalog permission of the
+record type and hidden when the record has no public URL (drafts, no url row).
+Per-language URLs are not listed separately: Lunar's URL slugs card already
+shows each slug's storefront link.
+
+- The package holds no URL logic. The host binds
+  `LunarContentPages\Contracts\StorefrontUrlResolver`; `modelUrl(Model $model, ?string $locale)`
+  returns the absolute URL or `null`. Without that binding the CMS cannot link at all.
+- Which types are linkable is the host's policy (`storefront.linkable_types`).
+  Brands are off by default because the Blade storefront has no brand route,
+  so brand pages show no button until the host enables them.
+- Lunar's UrlSlugs card is not authoritative for `produkt/...` slugs: its slug
+  field forbids `/` and its `/products/` preview prefix is hardcoded. Page slugs
+  mirror its layout and alias behavior (language rows, prefix, preview) on public
+  primitives, since the card itself is not exported to add-ons.
+- Disabling this package removes the button; storefront routing and
+  `StorefrontUrl` in the host keep working.
 
 ## Conventions that will bite you
 

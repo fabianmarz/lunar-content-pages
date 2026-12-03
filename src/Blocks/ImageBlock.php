@@ -1,6 +1,6 @@
 <?php
 
-namespace LunarCms\Blocks;
+namespace LunarContentPages\Blocks;
 
 /**
  * Image needs a media picker and upload, which a field schema can't express —
@@ -30,6 +30,11 @@ class ImageBlock extends Block
             'media_id' => ['required', 'integer', 'exists:media,id'],
             'alt' => ['nullable', 'string', 'max:255'],
         ];
+    }
+
+    public function mediaIds(array $data): array
+    {
+        return ! empty($data['media_id']) ? [(int) $data['media_id']] : [];
     }
 
     public function defaults(): array

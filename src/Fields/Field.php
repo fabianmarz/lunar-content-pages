@@ -1,6 +1,6 @@
 <?php
 
-namespace LunarCms\Fields;
+namespace LunarContentPages\Fields;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 
@@ -123,6 +123,27 @@ abstract class Field
             ...$this->baseRules(),
             ...array_values($this->extraRules),
         ];
+    }
+
+    /**
+     * Every validation rule this field contributes, keyed by data path relative to its block.
+     * Fields with sub-fields (repeaters) add nested `key.*.sub` entries.
+     *
+     * @return array<string, array<int, mixed>>
+     */
+    public function ruleSet(): array
+    {
+        return [$this->key => $this->validationRules()];
+    }
+
+    /**
+     * Ids of media referenced by this field's value (media fields and repeaters).
+     *
+     * @return array<int, int>
+     */
+    public function mediaIds(mixed $value): array
+    {
+        return [];
     }
 
     public function defaultValue(): mixed

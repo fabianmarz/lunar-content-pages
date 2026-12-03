@@ -1,6 +1,6 @@
 <?php
 
-namespace LunarCms\Support;
+namespace LunarContentPages\Support;
 
 use Illuminate\Support\Collection;
 use Lunar\Core\Models\Language;
@@ -11,6 +11,8 @@ use Lunar\Core\Models\Language;
  */
 class Languages
 {
+    private const string DEFAULT_CODE_KEY = 'lunar-cms.default-language-code';
+
     /**
      * @return Collection<int, Language>
      */
@@ -30,8 +32,24 @@ class Languages
         return static::all()->pluck('code')->all() ?: [static::defaultCode()];
     }
 
+    /**
+     * Resolved once per request (scoped binding): table rows call it per cell.
+     */
     public static function defaultCode(): string
     {
-        return Language::query()->where('default', true)->value('code') ?? app()->getLocale();
+        if (! app()->bound(self::DEFAULT_CODE_KEY)) {
+            app()->scoped(self::DEFAULT_CODE_KEY, fn (): string => Language::query()->where('default', true)->value('code') ?? app()->getLocale());
+        }
+
+        return app(self::DEFAULT_CODE_KEY);
+    }
+
+    /**
+     * Clears the per-request default code, so the next call reads the table again.
+     * Needed after a language change inside the same request.
+     */
+    public static function forget(): void
+    {
+        app()->forgetInstance(self::DEFAULT_CODE_KEY);
     }
 }

@@ -30,6 +30,7 @@ const set = (field: BlockField, value: unknown): void => {
                 :field="field"
                 :model-value="data[field.key]"
                 :invalid="!!errors?.[field.key]"
+                v-bind="field.type === 'repeater' ? { errors } : {}"
                 @update:model-value="(value) => set(field, value)"
             />
             <p v-else class="text-[12px] text-ink-500">Unsupported field type: {{ field.type }}</p>

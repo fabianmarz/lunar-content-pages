@@ -4,6 +4,7 @@ import TextareaField from './TextareaField.vue';
 import SelectField from './SelectField.vue';
 import ToggleField from './ToggleField.vue';
 import RichTextField from './RichTextField.vue';
+import MediaField from './MediaField.vue';
 import type { BlockField } from './types';
 
 export type { BlockField };
@@ -22,6 +23,7 @@ export const fieldTypes = shallowReactive<Record<string, Component>>({
     select: SelectField,
     toggle: ToggleField,
     richtext: RichTextField,
+    media: MediaField,
 });
 
 export const registerFieldType = (type: string, component: Component): void => {

@@ -5,6 +5,8 @@ export interface BlockField {
     required?: boolean;
     cols?: number;
     config?: { options?: { label: string; value: string | number }[] };
+    fields?: BlockField[];
+    rowDefaults?: Record<string, unknown>;
 }
 
 export const fieldString = (value: unknown): string =>

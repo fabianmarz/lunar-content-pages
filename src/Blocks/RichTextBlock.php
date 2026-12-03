@@ -1,8 +1,8 @@
 <?php
 
-namespace LunarCms\Blocks;
+namespace LunarContentPages\Blocks;
 
-use LunarCms\Fields\RichText;
+use LunarContentPages\Fields\RichText;
 
 class RichTextBlock extends Block
 {

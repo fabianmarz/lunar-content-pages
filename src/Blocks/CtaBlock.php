@@ -1,8 +1,8 @@
 <?php
 
-namespace LunarCms\Blocks;
+namespace LunarContentPages\Blocks;
 
-use LunarCms\Fields\Text;
+use LunarContentPages\Fields\Text;
 
 class CtaBlock extends Block
 {

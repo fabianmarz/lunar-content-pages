@@ -1,6 +1,6 @@
 <?php
 
-namespace LunarCms\Fields;
+namespace LunarContentPages\Fields;
 
 use Illuminate\Validation\Rule;
 

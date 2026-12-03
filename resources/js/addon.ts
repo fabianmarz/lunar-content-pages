@@ -1,5 +1,12 @@
 import IndexPage from './pages/Index.vue';
 import FormPage from './pages/Form.vue';
+import MenusIndexPage from './pages/menus/Index.vue';
+import MenusEditPage from './pages/menus/Edit.vue';
+import RepeaterField from './components/fields/RepeaterField.vue';
+import { registerFieldType } from './components/fields';
+
+// Registered here, not in the field index: the repeater renders BlockFields, which imports the index.
+registerFieldType('repeater', RepeaterField);
 
 // The add-on shares the panel's compiled stylesheet: a utility class only
 // exists if the panel's own build emitted it. These rules cover the custom
@@ -30,13 +37,28 @@ const styles = `
 @media(min-width:640px){.sm\\:px-5{padding-inline:1.25rem}}
 @media(min-width:1024px){.lg\\:top-\\[60px\\]{top:60px}.lg\\:grid{display:grid}
 .lg\\:grid-cols-\\[minmax\\(0\\,1fr\\)_320px\\]{grid-template-columns:minmax(0,1fr) 320px}
-.lg\\:px-7{padding-inline:1.75rem}.lg\\:sticky{position:sticky}}
+.lg\\:grid-cols-\\[320px_minmax\\(0\\,1fr\\)\\]{grid-template-columns:320px minmax(0,1fr)}
+.lg\\:px-7{padding-inline:1.75rem}.lg\\:sticky{position:sticky}
+.cms-menu-sticky{max-height:calc(100vh - 76px);overflow-y:auto}}
 /* component pieces */
+.cms-url-row{display:flex;align-items:center;gap:.5rem;min-width:0}
+.cms-url-locale{flex:none;border:1px solid var(--color-line-strong);border-radius:4px;padding:0 .35rem;font-size:10px;line-height:1.1rem;text-transform:uppercase;color:var(--color-ink-500)}
+.cms-url-link{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--color-ink-500)}
+.cms-url-link:hover{color:var(--color-ink-900);text-decoration:underline}
+.tracking-wide{letter-spacing:.025em}.break-all{word-break:break-all}
 .cms-section:first-child{padding-top:.25rem}.cms-section:last-child{border-bottom:0;padding-bottom:1.75rem}
 .mb-1\\.5{margin-bottom:.375rem}
 .cms-block-add{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);z-index:10;opacity:0;transition:opacity .1s}
 .cms-block:hover .cms-block-add,.cms-block-add:focus-visible{opacity:1}
 .cms-menu{min-width:10rem}
+.cms-tree-nested{margin-left:1.5rem;border-left:1px solid var(--color-line-strong)}
+.cms-tree-nested:empty{min-height:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.cms-menu-pages{max-height:18rem;overflow-y:auto}
+.cms-menu-chip,.cms-missing-chip{display:inline-flex;flex:none;align-items:center;gap:.25rem;border:1px solid var(--color-line-strong);border-radius:4px;padding:0 .35rem;font-size:10.5px;line-height:1.1rem;color:var(--color-ink-500)}
+.cms-menu-row:hover{background:var(--color-surface-2)}
+.cms-menu-row-error{box-shadow:inset 3px 0 0 var(--color-danger)}
+.cms-tree-denied{outline:2px dashed var(--color-danger);outline-offset:-2px;cursor:not-allowed}
 .cms-block .tiptap{min-height:6rem;outline:none}
 .cms-block .tiptap p{margin:0 0 .5em}
 .cms-block .tiptap h2{font-size:1.15rem;font-weight:600;margin:.6em 0 .3em}
@@ -56,4 +78,7 @@ document.head.appendChild(styleEl);
 window.LunarPanel.registerPages({
     'cms::Pages/Index': IndexPage,
     'cms::Pages/Form': FormPage,
+    'cms::Menus/Index': MenusIndexPage,
+    'cms::Menus/Edit': MenusEditPage,
 });
+

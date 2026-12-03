@@ -1,21 +1,26 @@
 {
-    "name": "lunar-2-test/cms",
-    "description": "CMS pages add-on for the Lunar 2 admin panel: block-based content pages with publish workflow.",
+    "name": "fabianmarz/lunar-content-pages",
+    "description": "Content pages add-on for the Lunar 2 admin panel: block-based, translatable, nested pages with menus and a publish workflow.",
+    "keywords": ["lunar", "lunarphp", "laravel", "content", "pages", "blocks", "inertia"],
+    "homepage": "https://github.com/fabianmarz/lunar-content-pages",
     "license": "MIT",
     "type": "library",
     "autoload": {
         "psr-4": {
-            "LunarCms\\": "src/"
+            "LunarContentPages\\": "src/"
         }
     },
     "require": {
         "php": "^8.3",
-        "lunarphp/panel": "2.x-dev"
+        "lunarphp/core": "^2.0.0-beta.2",
+        "lunarphp/panel": "^2.0.0-beta.2"
     },
+    "minimum-stability": "beta",
+    "prefer-stable": true,
     "extra": {
         "laravel": {
             "providers": [
-                "LunarCms\\CmsServiceProvider"
+                "LunarContentPages\\ContentPagesServiceProvider"
             ]
         }
     }
