@@ -14,6 +14,11 @@ use LunarContentPages\Support\PageSlugSync;
 
 class ContentPagesServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->mergeConfigFrom(dirname(__DIR__).'/config/content-pages.php', 'content-pages');
+    }
+
     /**
      * Bootstrap the package: translations, migrations, panel section, and the
      * Vite module wiring that makes the panel emit this add-on's bundle.
@@ -42,6 +47,10 @@ class ContentPagesServiceProvider extends ServiceProvider
 
         if ($this->app->runningInConsole()) {
             $this->commands([RebuildPaths::class]);
+        }
+
+        if (! config('content-pages.enabled', true)) {
+            return;
         }
 
         // Registration must land during boot — the panel processes sections

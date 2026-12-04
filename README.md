@@ -59,6 +59,10 @@ no npm step.
   media library add-on is installed, its picker is offered in the editor.
 - **Forms (optional).** The forms add-on registers its own block type on the
   registry. This package has no dependency on it.
+- **Disable switch.** `CONTENT_PAGES_ENABLED=false` hides the editing UI
+  (panel navigation, routes, editor bundle) without touching the data layer —
+  models, rendering and storefront consumers keep working, so nothing is
+  unpublished.
 
 ## Development
 
