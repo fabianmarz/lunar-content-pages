@@ -67,10 +67,21 @@ const remove = (id: string): void => {
 const meta = (type: string): BlockType =>
     props.blockTypes[type] ?? { label: type, icon: 'alert', editor: null, fields: [], defaults: {} };
 
+// Consumers register their own editors by assigning components onto
+// window.LunarContentPagesEditors from their own panel bundle — the lookup is
+// lazy (at render time), so the load order of sibling add-on bundles doesn't matter.
 const customEditor = (type: string) => {
     const name = meta(type).editor;
 
-    return name ? (customEditors as Record<string, unknown>)[name] : null;
+    if (!name) {
+        return null;
+    }
+
+    return (
+        (customEditors as Record<string, unknown>)[name] ??
+        window.LunarContentPagesEditors?.[name] ??
+        null
+    );
 };
 
 // Validation errors arrive keyed `blocks.{locale}.{i}.data.{field}` — slice

@@ -15,6 +15,11 @@ const props = defineProps<{
 const set = (field: BlockField, value: unknown): void => {
     props.data[field.key] = value;
 };
+
+// Consumers register their own field types by assigning components onto
+// window.LunarContentPagesFieldTypes from their own panel bundle — the lookup
+// is lazy (at render time), so the load order of sibling add-on bundles doesn't matter.
+const renderer = (type: string) => fieldTypes[type] ?? window.LunarContentPagesFieldTypes?.[type];
 </script>
 
 <template>
@@ -25,8 +30,8 @@ const set = (field: BlockField, value: unknown): void => {
             <FieldLabel :required="field.required">{{ field.label }}</FieldLabel>
 
             <component
-                :is="fieldTypes[field.type]"
-                v-if="fieldTypes[field.type]"
+                :is="renderer(field.type)"
+                v-if="renderer(field.type)"
                 :field="field"
                 :model-value="data[field.key]"
                 :invalid="!!errors?.[field.key]"

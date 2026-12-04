@@ -213,28 +213,46 @@ Validation is derived as `[required|nullable, <base>, ...custom rules]` — the
 
 ## Custom block editor (escape hatch)
 
-When a block needs behavior a schema can't express (the `image` block needs a
-media picker), override `editor()` and keep verbatim `rules()`/`defaults()`:
+When a block needs behavior a schema can't express (the built-in `image` block
+needs a media picker), override `editor()` and keep verbatim
+`rules()`/`defaults()`:
 
 ```php
 class ImageBlock extends Block
 {
     public function label(): string { return 'Image'; }
     public function icon(): string { return 'image'; }
-    public function editor(): ?string { return 'image'; } // name looked up in customEditors
+    public function editor(): ?string { return 'image'; } // component name, resolved in JS
 
     public function rules(): array { /* ... */ }
     public function defaults(): array { /* ... */ }
 }
 ```
 
-Then register the component in `resources/js/blocks/index.js`:
+The named component is resolved lazily at render time in two places: this
+package's internal editors, then `window.LunarContentPagesEditors`. Consumers
+register theirs from **their own panel bundle** — never by editing this
+package:
 
 ```js
-export const customEditors = {
-    image: ImageBlock,
-    myblock: MyBlock,
-};
+// your add-on's resources/js/addon.js (or plain JS in the host app)
+import MyEditor from './components/MyEditor.vue';
+
+window.LunarContentPagesEditors = window.LunarContentPagesEditors || {};
+window.LunarContentPagesEditors.myeditor = MyEditor;
+```
+
+Because lookups happen when a block renders — not when bundles execute — the
+script order of sibling add-ons doesn't matter. Ship the bundle the same way
+this package does: compile it with `@lunarphp/panel-vite-plugin` (IIFE sharing
+the panel's Vue instance) and register it in your service provider:
+
+```php
+$this->app->make(PanelManager::class)->vite('my-addon', [
+    'input' => 'resources/js/addon.js',
+    'hotFile' => null,
+    'buildDirectory' => 'vendor/lunar-panel/my-addon',
+]);
 ```
 
 Editor contract — see `components/blocks/ImageBlock.vue` for a full example:
@@ -297,24 +315,21 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 </template>
 ```
 
-3. Register the renderer — either statically in `fieldTypes`:
+3. Register the renderer from your own panel bundle, same mechanism as custom
+block editors — lazy lookup, so bundle order doesn't matter:
 
-```ts
-export const fieldTypes = shallowReactive<Record<string, Component>>({
-    // ...
-    color: ColorField,
-});
-```
+```js
+import ColorField from './components/ColorField.vue';
 
-or at runtime from another add-on (it is `shallowReactive`, so late
-registration re-renders open forms):
-
-```ts
-import { registerFieldType } from 'content-pages/components/fields';
-registerFieldType('color', ColorField);
+window.LunarContentPagesFieldTypes = window.LunarContentPagesFieldTypes || {};
+window.LunarContentPagesFieldTypes.color = ColorField;
 ```
 
 4. Use it in any block: `Color::make('accent', 'Accent color')`.
+
+(Inside this package the same lookups fall back to the internal `fieldTypes`
+registry first — contributing a type to the package itself means registering
+there instead of on the window object.)
 
 `BlockField` lives in `components/fields/types.ts`; `fieldString()` there is
 the shared `unknown → string` coercion for text-like inputs.
