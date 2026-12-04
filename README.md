@@ -130,11 +130,14 @@ table extension registered for that id.
 
 ## Adding a block (pure PHP)
 
-Create a `Block` subclass in `src/Blocks/` and register it:
+A block is a plain PHP class in **your** application or add-on — you never edit
+this package. Put it anywhere composer autoloads; in a Laravel app
+`app/ContentPages/Blocks/` is a good home:
 
 ```php
-namespace LunarContentPages\Blocks;
+namespace App\ContentPages\Blocks;
 
+use LunarContentPages\Blocks\Block;
 use LunarContentPages\Fields\Select;
 use LunarContentPages\Fields\Text;
 use LunarContentPages\Fields\Textarea;
@@ -172,13 +175,22 @@ class QuoteBlock extends Block
 }
 ```
 
+Register it in any service provider's `boot()` — `AppServiceProvider` is fine:
+
 ```php
-// ContentPagesServiceProvider::boot(), or any provider in another package
-BlockRegistry::register('quote', QuoteBlock::class);
+use LunarContentPages\Blocks\BlockRegistry;
+
+public function boot(): void
+{
+    BlockRegistry::register('quote', \App\ContentPages\Blocks\QuoteBlock::class);
+}
 ```
 
 That is the whole job: the type appears in the insert menu, renders inputs,
-seeds defaults and validates — no Vue changes. `icon` must be one of the names
+seeds defaults and validates — no Vue changes. Registration is just a
+class-string lookup, so the block class can live in the host app or in any
+add-on package you control. (Inside *this* repository, `src/Blocks/` is where
+the built-in types live — treat those as examples, not the place for yours.) `icon` must be one of the names
 in the panel `Icon.vue`'s `ICONS` map (closed set — `fileText`, `image`,
 `link`, `type`, `flag`, `palette`, …); unknown names render nothing.
 
@@ -275,14 +287,16 @@ binds `v-model:data`.
 
 ## Adding a field type
 
-A field type is two halves: a PHP `Field` subclass (`src/Fields/`) that owns
-`type()`, base rules and default; and a JS renderer resolved through
-`fieldTypes` in `resources/js/components/fields/index.ts` — the JS mirror of
-the PHP registry.
+A field type is two halves: a PHP `Field` subclass living in **your** app or
+add-on (same as blocks — anywhere composer autoloads) that owns `type()`, base
+rules and default; and a Vue renderer shipped in your own panel bundle (see
+"Custom block editor" above for how add-ons compile and register bundles).
 
 1. Create the PHP side:
 
 ```php
+use LunarContentPages\Fields\Field;
+
 class Color extends Field
 {
     public function type(): string
@@ -293,13 +307,17 @@ class Color extends Field
 }
 ```
 
-2. Create `components/fields/ColorField.vue` implementing the uniform contract:
-
-1. Create `components/fields/MyField.vue` implementing the uniform contract:
+2. Create a Vue component implementing the uniform contract:
 
 ```vue
 <script setup lang="ts">
-import type { BlockField } from './types';
+// the shape of a schema entry — copy this or re-declare it in your bundle:
+interface BlockField {
+    key: string;
+    type: string;
+    label?: string;
+    config?: Record<string, unknown>;
+}
 
 defineProps<{
     field: BlockField;        // the schema entry: key, type, label, config…
