@@ -98,7 +98,6 @@ through `BlockRegistry` render with the same rules. The built-in types:
     'image' => [/* file array or null */],
     'headline' => 'We build composites',
     'lead' => '<p>Since 1998…</p>',         // HTML from the rich text editor
-    'page_image' => [/* file array or null */],
 ]
 ```
 

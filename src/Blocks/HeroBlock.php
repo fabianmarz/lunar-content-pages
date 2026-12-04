@@ -39,8 +39,6 @@ class HeroBlock extends Block
                 ->cols(1),
             Textarea::make('headline', 'Headline'),
             RichText::make('lead', 'Lead'),
-            Media::make('page_image', 'Page image')
-                ->cols(1),
         ];
     }
 }
