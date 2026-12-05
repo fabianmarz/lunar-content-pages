@@ -24,20 +24,18 @@ Compatibility: Lunar `2.0.0-beta.2` (`lunarphp/core` and `lunarphp/panel`
 
 ## Installation
 
-This is an add-on for the Lunar 2 admin panel, not a standalone app. The
-package isn't on Packagist yet, so point composer at the repository first:
-
-```json
-"repositories": [
-    { "type": "vcs", "url": "https://github.com/fabianmarz/lunar-content-pages" }
-]
-```
+This is an add-on for the Lunar 2 admin panel, not a standalone app. It is
+published on Packagist:
 
 ```bash
-composer require fabianmarz/lunar-content-pages:dev-main
+composer require fabianmarz/lunar-content-pages
 php artisan migrate           # pages, menus and navigation items
 php artisan lunar:panel:link  # symlinks the compiled bundle into public/vendor/lunar-panel/content-pages
 ```
+
+Lunar 2 itself is still beta, so your root `composer.json` needs
+`"minimum-stability": "beta"` (or you must opt the lunar packages in
+individually with `@beta` flags) for the dependencies to resolve.
 
 `ContentPagesServiceProvider` is auto-discovered. It registers the panel
 section, routes under `/panel/content`, translations (`content-pages::pages.*`)
