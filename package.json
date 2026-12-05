@@ -10,9 +10,12 @@
     "@inertiajs/vue3": "^3.0.0",
     "@lunarphp/panel": "^0.1.0",
     "@lunarphp/panel-vite-plugin": "^0.1.0",
+    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/git": "^11.0.1",
     "@tiptap/starter-kit": "^3.32.2",
     "@tiptap/vue-3": "^3.32.2",
     "@vitejs/plugin-vue": "^6.0.0",
+    "semantic-release": "^26.0.1",
     "sortablejs": "1.10.2",
     "vite": "^8.0.0",
     "vue": "^3.5.13"
